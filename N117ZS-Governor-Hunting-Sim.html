@@ -77,7 +77,7 @@ ul.plain{margin:0 0 12px;padding-left:18px;max-width:72ch}ul.plain li{margin-bot
 <body>
 <div class="wrap">
 <header>
-  <h1>N117ZS governor hunting simulator <span class="ver">Version 4.1 &middot; 8 Dec 2026</span></h1>
+  <h1>N117ZS governor hunting simulator <span class="ver">Version 4.2 &middot; 8 Dec 2026</span></h1>
   <p>Rotax 916iS with Airmaster AP431 and AC300 controller. Pick a firmware version and a situation, or switch to What-if to experiment. The engine and propeller model is fitted to the aircraft's flight logs; the governor rules are decoded from the controller's 50 Hz log.</p>
   <p style="margin-top:8px"><span class="note">Governor logic is inferred from logs. It is not Airmaster firmware, and its predictions for untested cases need a flight test.</span></p>
 </header>
@@ -188,7 +188,7 @@ ul.plain{margin:0 0 12px;padding-left:18px;max-width:72ch}ul.plain li{margin-bot
     <div>
       <h3>Model</h3>
       <label for="model" style="font-size:13px">Engine and propeller model</label>
-      <select id="model" style="margin:4px 0 6px"><option value="m4">Model 4: recalibrated on 10.170 and 10.189</option><option value="m3">Model 3: propeller measured in flight</option><option value="m2">Model 2: measured engine, Airmaster figures</option><option value="m1">Model 1: fitted to the hunting as a whole</option></select>
+      <select id="model" style="margin:4px 0 6px"><option value="m4">Model 5: recalibrated with measured RPM noise</option><option value="m3">Model 3: propeller measured in flight</option><option value="m2">Model 2: measured engine, Airmaster figures</option><option value="m1">Model 1: fitted to the hunting as a whole</option></select>
       <p class="hint" id="modelNote" style="margin-bottom:10px"></p>
       <div class="chk"><input type="checkbox" id="ramp"><label for="ramp">Boost rises with RPM, as measured. Untick to hold MAP at 48.3 inHg and see the governor alone.</label></div>
       <button id="reset">Reset all settings</button>
@@ -200,38 +200,47 @@ ul.plain{margin:0 0 12px;padding-left:18px;max-width:72ch}ul.plain li{margin-bot
   <summary><span class="sh">Evidence and limits</span><span class="ss">Model against the logs, what to trust</span></summary>
   <h3 style="margin-top:0">Steady takeoff at full throttle: flight log against <span id="valModel"></span></h3>
   <div class="tw"><table id="val"><thead><tr><th>Target 5700</th><th>10.139 log</th><th>model</th><th>10.170 log</th><th>model</th><th>10.189 log</th><th>model</th></tr></thead><tbody></tbody></table></div>
-  <p class="hint" style="margin:10px 0 12px">Logs: 10.139, 46 takeoff segments before 11 Nov 2026; 10.170, takeoff of 20 Nov 2026; 10.189, climb at 2,300 to 4,100 ft on 6 Dec 2026. Model figures are computed in this page (3 noise seeds, near sea level, 87 KTAS).</p>
+  <p class="hint" style="margin:10px 0 12px">Logs: 10.139, 46 takeoff segments before 11 Nov 2026; 10.189, climb at 2,300 to 4,100 ft on 6 Dec 2026. 10.170 here is the 20 Nov 2026 segment at 3,000 ft. Model figures are computed in this page (3 noise seeds, 3,200 ft, 95 KTAS).</p>
   <h3>Events</h3>
-  <div class="tw"><table><thead><tr><th>Cruise to Takeoff with the throttle coming up</th><th>Flight</th><th>Model 4</th></tr></thead><tbody>
-    <tr><td>10.170, 20 Nov 2026: peak RPM, time above 5800</td><td>5851, 0.46 s</td><td>5861, 0.56 s</td></tr>
-    <tr><td>10.189, 6 Dec 2026: peak RPM, time above 5800</td><td>5745, none</td><td>5725, none</td></tr>
+  <div class="tw"><table><thead><tr><th>Cruise to Takeoff with the throttle coming up</th><th>Flight</th><th>Model 5</th></tr></thead><tbody>
+    <tr><td>10.170, 20 Nov 2026: peak RPM, time above 5800</td><td>5851, 0.46 s</td><td>5893, 0.70 s</td></tr>
+    <tr><td>10.189, 6 Dec 2026: peak RPM, time above 5800</td><td>5745, none</td><td>5730, none</td></tr>
     <tr><td>Static full-throttle RPM on the fine stop</td><td>5390 to 5450</td><td>5406</td></tr>
   </tbody></table></div>
   <h3>Altitude, firmware 10.170 (20 Nov 2026)</h3>
   <div class="tw"><table><thead><tr><th>Swing, rpm</th><th>Takeoff</th><th>3,000 ft</th><th>6,000 ft</th><th>9,000 ft</th><th>12,000 ft</th></tr></thead><tbody>
     <tr><td>Flight</td><td>191</td><td>182</td><td>150</td><td>128</td><td>126</td></tr>
-    <tr><td>Model 4</td><td>219</td><td>206</td><td>188</td><td>205</td><td>210</td></tr>
+    <tr><td>Model 5</td><td>217</td><td>206</td><td>188</td><td>203</td><td>203</td></tr>
   </tbody></table></div>
   <h3>What to trust</h3>
   <ul class="plain">
-    <li><b>10.189 law.</b> Decoded from the 6 Dec 2026 log: motor drive = PIGN/100 &times; error (softened for large errors) + PIDG/1000 &times; rate of change, hold when small. It matches the logged motor level with R&sup2; 0.989 and the drive direction on 99 to 100% of samples. The scaling of PIGN and PIDG is inferred, not confirmed by Airmaster.</li>
-    <li><b>Engine model 4</b> reproduces the residual 58 rpm oscillation of 10.189 and the hunting of 10.170 with one set of values. To do so it needs about 0.23&deg; of reversal play in the pitch drive. That play is an equivalent value: the log cannot show it, and a lag in propeller load could act the same way.</li>
-    <li><b>Good:</b> 10.170 and 10.189 in Takeoff near sea level to 3,000 ft, and the Cruise to Takeoff event on both.</li>
-    <li><b>Poor:</b> 10.139 (swing about twice the logged value), 10.170 above about 6,000 ft (model too large), and pitch motor activity of 10.189 in Climb (model 53% running, logged 10%).</li>
-    <li><b>Assumed:</b> 4 rpm of noise on the RPM signal; engine response below 96% throttle lever; propeller load between static and about 75 KTAS; that 10.189 keeps the overspeed look-ahead of 10.170 (RPM never came near 5800 on the 6 Dec flight).</li>
-    <li><b>Proposed changes (What-if mode).</b> With the play of model 4, change 1 leaves about 170 rpm of swing and changes 1 + 2 + 4 about 90 to 110 rpm; models 1 to 3 had them at 75 and steady. Only the continuous drive (change 3, or 10.189 itself) gets below 70 rpm. Treat the earlier claims for changes 1, 2 and 4 as unconfirmed.</li>
+    <li><b>10.189 law.</b> Decoded from the 6 Dec 2026 log: motor drive = PIGN/100 &times; error (softened for large errors) + PIDG/1000 &times; rate of change. The motor starts only when that demand is strong or RPM is about 14 rpm off target, then runs until the demand is nearly zero. It matches the logged motor level with R&sup2; 0.989 and the logged motor state on 93% of samples in Climb, 88% in Cruise and 95% in Takeoff. The scaling of PIGN and PIDG is inferred, not confirmed by Airmaster.</li>
+    <li><b>Engine model 5</b> uses the RPM noise measured in the logs (about 1 rpm on 10.189, 1.6 on 10.170) and a slow engine power disturbance sized to the logged RPM wander in Climb (about 8 rpm). Earlier models assumed 4 rpm of noise, which made the pitch motor far too busy. It needs only 0.05&deg; of reversal play in the pitch drive (model 4 needed 0.23&deg;).</li>
+    <li><b>Good:</b> 10.189 in Takeoff, Climb and Cruise; 10.170 swing in Takeoff to 3,000 ft; the Cruise to Takeoff event on 10.189.</li>
+    <li><b>Fair:</b> pitch motor activity. The model now reads low where it used to read high: about 60 to 90 pitch changes a minute on 10.189 in Takeoff (logged 88), 28 in Climb (logged 45), and about 65 on 10.170 (logged 160 to 190).</li>
+    <li><b>Poor:</b> 10.139 (swing about twice the logged value), 10.170 above about 6,000 ft (model too large), and the 10.170 cycle (2.3 s against 2.5 to 2.8 logged).</li>
+    <li><b>Sensitive:</b> 10.189 in Takeoff sits close to the edge of stability in the model. Its swing is about 50 rpm at 3,000 ft and about 95 rpm near sea level at 87 KTAS, a condition not yet flown on 10.189.</li>
+    <li><b>Assumed:</b> engine response below 96% throttle lever; propeller load between static and about 75 KTAS; that 10.189 keeps the overspeed look-ahead of 10.170 (RPM never came near 5800 on the 6 Dec flight).</li>
+    <li><b>What-if results depend on the engine model.</b> In model 5, changes 1 + 2 + 4 on 10.170 give about 60 rpm with the motor running 40% of the time, and halving PIGN on 10.189 gives about 40 rpm with the motor running 50%. Model 4 ranked these differently. Treat every what-if result as a pointer for a test, not a prediction.</li>
   </ul>
 </details>
 
 <details class="panel">
   <summary><span class="sh">Version history</span><span class="ss">Versions 1 to 4</span></summary>
-  <h3 style="margin-top:0">Version 4.1 (8 Dec 2026)</h3>
+  <h3 style="margin-top:0">Version 4.2 (8 Dec 2026)</h3>
+  <ul class="plain">
+    <li><b>Pitch motor activity corrected.</b> The model overstated how often the motor starts, most of all in Climb on 10.189 (about 820 changes a minute against 45 logged). Two causes, both fixed: the RPM noise was assumed at 4 rpm where the logs show about 1, and the 10.189 law was missing its start threshold.</li>
+    <li><b>10.189 law refined.</b> The motor starts when the demand is strong or RPM is about 14 rpm off target, and runs until the demand is nearly zero.</li>
+    <li><b>Engine model 5</b> replaces model 4 as the default: measured noise, a slow engine power disturbance, reversal play 0.05&deg;.</li>
+    <li><b>Steady situations now run at 3,200 ft and 95 KTAS</b>, the condition of the 10.189 flight log, so model and log are compared like for like.</li>
+    <li><b>Changed results:</b> see "What to trust" under Evidence and limits.</li>
+  </ul>
+  <h3>Version 4.1 (8 Dec 2026)</h3>
   <ul class="plain">
     <li><b>Two modes.</b> Firmware shows only what flew: 10.189, 10.170 and 10.139. What-if holds the experiments: the PIGN and PIDG sliders when starting from 10.189, and our four earlier proposals when starting from 10.170, each with a short description.</li>
     <li><b>Baseline in What-if.</b> The grey trace, the small figure under each tile and the comparison table show the unmodified firmware you started from.</li>
     <li><b>Moved.</b> The proposed changes are no longer in the firmware list, and their controls and the PIGN and PIDG sliders left Advanced settings.</li>
     <li><b>Single file.</b> The page is one self-contained HTML file again.</li>
-    <li><b>Unchanged.</b> Engine models, firmware rules and all figures.</li>
   </ul>
   <h3>Version 4 (7 Dec 2026)</h3>
   <ul class="plain">
@@ -263,12 +272,13 @@ const PLANTS = {
   m2: { J: 1.5, kap: 0.01153, n: 3.9762, taub: 0.32, tauth: 0.0284, P0: 105.7, lo: 43.11, hi: 50.5, r0: 5532, r1: 5799, noise: 4, dead: 0.10, tauM: 0.045, rdel: 0.08 },
   m3: { J: 1.5, kap: 0.01153, n: 3.9762, taub: 0.32, tauth: 0.0284, P0: 105.7, lo: 43.11, hi: 50.5, r0: 5532, r1: 5799, noise: 4, dead: 0.10, tauM: 0.045, rdel: 0.08, thFine: 193, cStat: 0.09, prop: { th0: 230, b: [4.78014, 0.00885787, -0.533575, 0.0146331, -0.987734, -0.0000541967] } }
 };
-// Engine model 4 (7 Dec 2026): model 3 recalibrated on firmware 10.170 and 10.189 together. Adds reversal play in the pitch drive.
-PLANTS.m4 = { ...PLANTS.m3, J: 1.2, tauth: 0.024, dead: 0.08, tauM: 0.05, rdel: 0.08, play: 2.3, spdK: 1.2 };
+// Engine model 5 (8 Dec 2026): recalibrated on 10.170 and 10.189 with the RPM noise measured in the logs (about 1 rpm on 10.189, 1.6 on 10.170)
+// and a slow engine power disturbance (dist, % power; distTau, s) in place of the assumed 4 rpm of white noise. Internal key stays m4.
+PLANTS.m4 = { ...PLANTS.m3, J: 1.2, tauth: 0.09, dead: 0.06, tauM: 0.028, rdel: 0.10, play: 0.45, spdK: 1.43, dist: 0.55, distTau: 1.6 };
 const PRESETS = {
-  old: { tgt: 5700, upOn: 58, upOff: 53, dnOn: 57, dnOff: 45, ovsOn: false, ovs: 5800, look: 0.65, margin: 100, antf: 0, spd: 1, vfast: 28, tau: 0.08, ramp: true, rule2: true, pred: 0, pd: false, Kp: 0.031, Kd: 0.089, smooth: 0 },
-  trim: { la: 200, trim: true, pign: 30, pidg: 150, tgt: 5700, upOn: 0, upOff: 0, dnOn: 0, dnOff: 0, ovsOn: true, ovs: 5800, look: 0.65, margin: 100, antf: 0, spd: 1, vfast: 28, tau: 0.12, ramp: true, rule2: false, pred: 0, pd: false, Kp: 0.031, Kd: 0.089, smooth: 0 },
-  cur: { la: 200, tgt: 5700, upOn: 46, upOff: 44, dnOn: 46, dnOff: 44, ovsOn: true, ovs: 5800, look: 0.65, margin: 100, antf: 0, spd: 1, vfast: 28, tau: 0.12, ramp: true, rule2: true, pred: 0, pd: false, Kp: 0.031, Kd: 0.089, smooth: 0 }
+  old: { nz: 1.6, tgt: 5700, upOn: 58, upOff: 53, dnOn: 57, dnOff: 45, ovsOn: false, ovs: 5800, look: 0.65, margin: 100, antf: 0, spd: 1, vfast: 28, tau: 0.08, ramp: true, rule2: true, pred: 0, pd: false, Kp: 0.031, Kd: 0.089, smooth: 0 },
+  trim: { nz: 1, la: 200, trim: true, pign: 30, pidg: 150, tgt: 5700, upOn: 0, upOff: 0, dnOn: 0, dnOff: 0, ovsOn: true, ovs: 5800, look: 0.65, margin: 100, antf: 0, spd: 1, vfast: 28, tau: 0.12, ramp: true, rule2: false, pred: 0, pd: false, Kp: 0.031, Kd: 0.089, smooth: 0 },
+  cur: { nz: 1.6, la: 200, tgt: 5700, upOn: 46, upOff: 44, dnOn: 46, dnOff: 44, ovsOn: true, ovs: 5800, look: 0.65, margin: 100, antf: 0, spd: 1, vfast: 28, tau: 0.12, ramp: true, rule2: true, pred: 0, pd: false, Kp: 0.031, Kd: 0.089, smooth: 0 }
 };
 // Throttle lever (percent) to MAP. 96 to 100% measured on 20 Nov 2026 at 5,800 ft; below 96% assumed linear to 12 inHg at idle.
 const LEVER = [[96, -7.8], [97, -4.5], [98, -2.8], [99, -2.2], [100, 0]];
@@ -296,7 +306,7 @@ function makeSim(seed, plant) {
   const full = (x, c) => { const d = dlo(); return c.ramp ? PLANT.lo + d + (Math.max(PLANT.hi, PLANT.lo + d) - PLANT.lo - d) * Math.min(1, Math.max(0, (x - PLANT.r0) / (PLANT.r1 - PLANT.r0))) : 48.3; };
   const boost = (x, c) => s.lever == null ? full(x, c) + off : leverMap(full(x, c), s.lever);
   const trim = (N, m) => { let a = 150, b = 330; for (let i = 0; i < 40; i++) { const mid = (a + b) / 2; if (load(mid, N) < peng(m, N)) a = mid; else b = mid; } return (a + b) / 2; };
-  const settle = (c) => { s.thb = s.th; s.the = s.th; s.v = 0; s.st = 0; s.rule = 5; s.hist = Array(6).fill(s.N); s.h8 = Array(9).fill(s.N); s.r8 = 0; s.t = 0; s.rf = 0; s.rp = 0; s.ub = Array(Math.round(PLANT.dead / DT)).fill(0); s.nb = Array(Math.round(PLANT.rdel / DT)).fill(s.N); };
+  const settle = (c) => { s.thb = s.th; s.the = s.th; s.v = 0; s.st = 0; s.rule = 5; s.tOn = false; s.hist = Array(6).fill(s.N); s.h8 = Array(9).fill(s.N); s.r8 = 0; s.t = 0; s.rf = 0; s.rp = 0; s.ub = Array(Math.round(PLANT.dead / DT)).fill(0); s.nb = Array(Math.round(PLANT.rdel / DT)).fill(s.N); };
   s.reset = (c) => { s.N = c.tgt - 30; s.m = boost(s.N, c); s.th = 0; if (PR) s.th = trim(s.N, s.m) + 2; settle(c); };
   // Scenario start: steady at RPM N with the blade wherever it balances, or on the fine stop with RPM wherever that balances (N null).
   s.place = (c, N) => {
@@ -308,12 +318,13 @@ function makeSim(seed, plant) {
   s.boost = boost;
   s.step = (c) => {
     s.m += DT / PLANT.taub * (boost(s.N, c) - s.m);
-    s.pe = peng(s.m, s.N);
+    if (PLANT.dist) { s.dp = (s.dp || 0) * (1 - DT / PLANT.distTau) + PLANT.dist * Math.sqrt(2 * DT / PLANT.distTau) * gauss(); }
+    s.pe = peng(s.m, s.N) + (s.dp || 0);
     { const h = (PLANT.play || 0) / 2; if (s.thb == null) s.thb = s.th; if (s.th - s.thb > h) s.thb = s.th - h; else if (s.thb - s.th > h) s.thb = s.th + h; }
     s.the += DT / PLANT.tauth * (s.thb - s.the);
     s.pp = load(s.the, s.N);
     s.N += DT * (618900 / PLANT.J) * (s.pe - s.pp) / s.N;
-    s.nb.push(s.N); const meas = s.nb.shift() + gauss() * PLANT.noise; s.meas = meas; s.hist.push(meas); s.hist.shift();
+    s.nb.push(s.N); const meas = s.nb.shift() + gauss() * (c.nz != null ? c.nz : PLANT.noise); s.meas = meas; s.hist.push(meas); s.hist.shift();
     const rate = s.hist[5] - s.hist[0]; s.rate = rate * 10; s.h8.push(meas); s.h8.shift(); s.r8 += 0.333 * ((s.h8[8] - s.h8[0]) * 6.25 - s.r8);
     const err = meas - c.tgt; let fast = false; const k = c.look * 10; let u;
     const w = c.smooth > 0 ? Math.min(1, DT / c.smooth) : 1;
@@ -322,7 +333,10 @@ function makeSim(seed, plant) {
     if (c.ovsOn && meas + k * rate >= c.ovs && meas >= c.ovs - (c.la || 1e9)) { s.st = 2; fast = true; s.rule = 1; }
     else if (c.trim) {
       // Firmware 10.189, decoded from the 6 Dec 2026 log: drive level = PIGN/100 * e/(1+|e|/223) + PIDG/1000 * rate; hold below 2; pitch speed 0.43 units/s per level.
-      let q = c.pign / 100 * err / (1 + Math.abs(err) / 223) + c.pidg / 1000 * s.r8; if (Math.abs(q) < 2) q = 0; q = Math.max(-100, Math.min(100, q));
+      let q = c.pign / 100 * err / (1 + Math.abs(err) / 223) + c.pidg / 1000 * s.r8;
+      // The motor starts only when the demand is strong (|q| of 9) or RPM is 14 off target, and then runs until the demand falls below 2.
+      { const a = Math.abs(q); if (s.tOn) { if (a < 2) s.tOn = false; } else if (a >= 9 || (Math.abs(err) >= 14 && a >= 2)) s.tOn = true; if (!s.tOn) q = 0; }
+      q = Math.max(-100, Math.min(100, q));
       s.st = q > 0 ? 2 : (q < 0 ? 1 : 0); s.rule = 8; u = 0.43 * q;
     }
     else if (c.pd) {
@@ -385,7 +399,7 @@ function scnStart(sim, sc, c) {
 function scnApply(sim, sc, c, t, s0) { const q = sc.at(t, s0); c.tgt = q.tgt; sim.lever = q.lever; sim.env.tas = q.tas; }
 (function(){
 const $=id=>document.getElementById(id);
-const ENV0={h:0.4,T:5.6,tas:87};
+const ENV0={h:3.2,T:4.8,tas:95};
 const GOV={
  trim:{n:'Firmware 10.189 as flown (6 Dec 2026)',p:()=>({...PRESETS.trim})},
  cur:{n:'Firmware 10.170 as flown',p:()=>({...PRESETS.cur})},
@@ -393,7 +407,7 @@ const GOV={
 };
 const SHORT={trim:'10.189',cur:'10.170',old:'10.139'};
 const SIT=[['to','Steady takeoff, full throttle'],['cl','Steady climb, 5400 rpm']].concat(SCN.map((s,i)=>['s'+i,s.n]));
-const LOG={trim:{swing:58,period:1.8,mean:5703,peak:5750,over:0,starts:88,run:.90},cur:{swing:191,period:2.64,mean:5628,peak:5745,over:0,starts:162,run:.74},old:{swing:218,period:3.74,mean:5697,peak:5824,over:.12,starts:31,run:.51}};
+const LOG={trim:{swing:58,period:1.8,mean:5703,peak:5750,over:0,starts:88,run:.90},cur:{swing:182,period:2.53,mean:5623,peak:5736,over:0,starts:193,run:.78},old:{swing:218,period:3.74,mean:5697,peak:5824,over:.12,starts:31,run:.51}};
 const EVLOG={s2:{cur:'Logged 20 Nov 2026: peak 5851 rpm, 0.46 s above 5800.',trim:'Logged 6 Dec 2026 (lever 96 to 100% over 6 s): first peak 5745, none above 5800.'},s0:{cur:'Logged 20 Nov 2026: 5390 to 5450 rpm static on the fine stop.',trim:'Not flown in Takeoff mode on 10.189.'}};
 const META={old:{scale:58/60,hUp:5,hDn:12},cur:{scale:46/60,hUp:2,hDn:2}};
 const RULES=[[1,'RPM on course to reach the overspeed limit','Coarsen fast',3],[2,'RPM inside the zone below the limit, and not falling','Coarsen fast',3],[3,'RPM below target minus deadband','Fine',1],[4,'RPM above target plus deadband','Coarsen',2],[5,'Otherwise','Hold',0],[7,'Proposed change 3: speed = Kp × error + Kd × rate','Variable',0],[8,'10.189: speed from RPM error (PIGN) and rate of change (PIDG)','Variable',0]];
@@ -458,7 +472,7 @@ function stats(){if(ev){const R=evRef,b=(v)=>R?refName()+': '+v:'';const vd=verd
  $('tPeak').textContent=f0(q.max);$('rPeak').textContent=L?pre+L.peak:'';$('lOver').textContent='Time above 5800';$('tOver').textContent=pc(q.over);$('rOver').textContent=L?pre+pc(L.over):'';
  $('tMean').textContent=f0(q.mean);$('rMean').textContent=L?pre+L.mean:(Math.round(q.mean-c.tgt)>=0?'+':'')+Math.round(q.mean-c.tgt)+' vs target';
  $('lStarts').textContent='Pitch changes per minute';$('tStarts').textContent=f0(ms.starts);$('rStarts').textContent=L?pre+L.starts:'';$('tRun').textContent=pc(ms.run);$('rRun').textContent=L?pre+pc(L.run):'';
- $('sitNote').textContent=wi?'Small figures under each tile and the grey trace are the firmware you started from, unmodified.':sit==='to'?'Near sea level, 87 KTAS. Logged figures: 10.139 from 46 segments before 11 Nov; 10.170 from the 20 Nov takeoff; 10.189 from the 6 Dec climb at 2,300 to 4,100 ft.':'Climb mode: target below the boost ramp.';}
+ $('sitNote').textContent=wi?'Small figures under each tile and the grey trace are the firmware you started from, unmodified.':sit==='to'?'Climb at about 3,000 ft, 95 KTAS. Logged figures: 10.189 from the 6 Dec climb at 2,300 to 4,100 ft; 10.170 from 20 Nov at 3,000 ft; 10.139 from 46 takeoff segments before 11 Nov.':'Climb mode: target below the boost ramp.';}
 function live(){$('bPe').style.width=Math.max(0,Math.min(100,(sim.pe-80)/40*100))+'%';$('bPp').style.width=Math.max(0,Math.min(100,(sim.pp-80)/40*100))+'%';$('nPe').textContent=sim.pe.toFixed(0)+'%';$('nPp').textContent=sim.pp.toFixed(0)+'%';
  $('lN').textContent=f0(sim.N);$('lR').textContent=(sim.rate>=0?'+':'')+f0(sim.rate);$('lM').textContent=sim.m.toFixed(1);$('lV').textContent=(sim.v>=0?'+':'')+sim.v.toFixed(1);
  RULES.forEach(r=>{const el=$('ru'+r[0]),n=r[0];const off=n===8?!c.trim:(n===7?!c.pd||c.trim:(n===1?!c.ovsOn:(c.trim||c.pd||(n===2&&(!c.rule2||!c.ovsOn)))));el.className=(off?'off ':'')+(!ev&&sim.rule===n?'on s'+(n>=7?sim.st:r[3]):'');});}
