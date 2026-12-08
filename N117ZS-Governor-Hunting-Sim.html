@@ -8,199 +8,150 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{
-  /* layout: instrument panel. charts left, mechanism right, controls below, evidence last */
-  --bg:#f3f5f6; --panel:#ffffff; --ink:#14212b; --ink2:#51626f; --line:#d5dce1;
-  --accent:#0b6e8f; --accent-soft:#dcecf2;
-  --hold:#8b98a3; --fine:#c77a0a; --coarse:#2b62c4; --fast:#c2342f; --ramp:#f1e7c9;
-  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    color-scheme:dark;
-    --bg:#10171c; --panel:#18222a; --ink:#e6edf1; --ink2:#9bacb8; --line:#2c3a45;
-    --accent:#58b9d8; --accent-soft:#17323d;
-    --hold:#73828e; --fine:#e3a13a; --coarse:#6b9cf0; --fast:#ee6a63; --ramp:#3a3420;
-  }
-}
-:root[data-theme="dark"]{
-  color-scheme:dark;
-  --bg:#10171c; --panel:#18222a; --ink:#e6edf1; --ink2:#9bacb8; --line:#2c3a45;
-  --accent:#58b9d8; --accent-soft:#17323d;
-  --hold:#73828e; --fine:#e3a13a; --coarse:#6b9cf0; --fast:#ee6a63; --ramp:#3a3420;
-}
-*{box-sizing:border-box}
-html,body{margin:0}
+:root{--bg:#f3f5f6;--panel:#ffffff;--ink:#14212b;--ink2:#51626f;--line:#d5dce1;--accent:#0b6e8f;--accent-soft:#dcecf2;--hold:#8b98a3;--fine:#c77a0a;--coarse:#2b62c4;--fast:#c2342f;--ramp:#f1e7c9;--mid:#a86a08;
+ --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#10171c;--panel:#18222a;--ink:#e6edf1;--ink2:#9bacb8;--line:#2c3a45;--accent:#58b9d8;--accent-soft:#17323d;--hold:#73828e;--fine:#e3a13a;--coarse:#6b9cf0;--fast:#ee6a63;--ramp:#3a3420;--mid:#c98a1c}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#10171c;--panel:#18222a;--ink:#e6edf1;--ink2:#9bacb8;--line:#2c3a45;--accent:#58b9d8;--accent-soft:#17323d;--hold:#73828e;--fine:#e3a13a;--coarse:#6b9cf0;--fast:#ee6a63;--ramp:#3a3420;--mid:#c98a1c}
+*{box-sizing:border-box}html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5}
 .wrap{max-width:1180px;margin:0 auto;padding:20px 16px 48px;display:flex;flex-direction:column;gap:16px}
 header h1{font-size:22px;font-weight:600;margin:0 0 4px;text-wrap:balance}
 header p{margin:0;color:var(--ink2);max-width:70ch}
 .ver{font-family:var(--mono);font-size:12px;font-weight:500;color:var(--ink2);border:1px solid var(--line);border-radius:4px;padding:2px 7px;margin-left:8px;vertical-align:middle;white-space:nowrap;background:var(--panel)}
-.note{display:inline-block;margin-top:10px;padding:4px 10px;border:1px solid var(--line);border-radius:4px;font-size:13px;color:var(--ink2);background:var(--panel)}
+.note{display:inline-block;padding:4px 10px;border:1px solid var(--line);border-radius:4px;font-size:13px;color:var(--ink2);background:var(--panel)}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pick label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--ink2)}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:420px}.seg button{border-radius:0;padding:9px 12px;font-size:15px}.seg button:first-child{border-radius:4px 0 0 4px}.seg button:last-child{border-radius:0 4px 4px 0;margin-left:-1px}
+.wi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.wi h3{margin-top:0}.wi .d{font-size:12px;color:var(--ink2);margin:-2px 0 4px 2px}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.bar .sp{flex:1}
-.seg button:not(:first-child):not(:last-child){border-radius:0;margin-left:-1px}
-.condl{font-size:13px;color:var(--ink2);display:inline-flex;gap:6px;align-items:center}
-select{font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:4px;max-width:100%}
-select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.seg{display:inline-flex}.seg button:first-child{border-radius:4px 0 0 4px}.seg button:last-child{border-radius:0 4px 4px 0;margin-left:-1px}
+select{font:inherit;font-size:15px;padding:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:4px;width:100%}
 button{font:inherit;font-size:14px;padding:7px 12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:4px;cursor:pointer}
-button:hover{border-color:var(--accent)}
-button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button:hover{border-color:var(--accent)}button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
-.props{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.props button{text-align:left;padding:10px 12px;line-height:1.35;width:100%}
-.opt{display:flex;flex-direction:column;gap:10px}.opt .hint{margin:0}.opt .row{margin:0}.opt.na{opacity:.45}.opt .hint{max-width:62ch}
-.props button b{font-family:var(--mono);margin-right:6px}
-.props button small{display:block;color:var(--ink2);font-size:12px;margin-top:3px}
-.props button[aria-pressed="true"] small{color:#fff;opacity:.85}
-.hint{font-size:13px;color:var(--ink2);margin:10px 0 0}
+.hint{font-size:13px;color:var(--ink2);margin:0;max-width:70ch}
 summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
-summary .sh::before{content:'\25B8\00a0';color:var(--accent)}
-details[open]>summary .sh::before{content:'\25BE\00a0'}
 summary::-webkit-details-marker{display:none}
 summary .sh{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink2)}
-summary .ss{font-size:13px;font-family:var(--mono);color:var(--accent)}
-summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+summary .sh::before{content:'\25B8\00a0';color:var(--accent)}details[open]>summary .sh::before{content:'\25BE\00a0'}
+summary .ss{font-size:13px;color:var(--ink2)}
+details[open]>summary{margin-bottom:12px}
 .grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px}
 .panel h2{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink2);margin:0 0 10px}
 .panel h3{font-size:14px;font-weight:600;margin:14px 0 6px}
 canvas{display:block;width:100%}
 .cap{font-size:12px;color:var(--ink2);margin:2px 0 8px;display:flex;flex-wrap:wrap;gap:4px 14px}
-.key{display:inline-flex;align-items:center;gap:5px}
-.sw{width:10px;height:10px;border-radius:2px;display:inline-block}
+.key{display:inline-flex;align-items:center;gap:5px}.sw{width:10px;height:10px;border-radius:2px;display:inline-block}
 .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .tile{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
-.tile .l{font-size:12px;color:var(--ink2)}
-.tile .v{font-family:var(--mono);font-size:21px;font-weight:500;font-variant-numeric:tabular-nums}
+.tile .l{font-size:12px;color:var(--ink2)}.tile .v{font-family:var(--mono);font-size:21px;font-weight:500;font-variant-numeric:tabular-nums}
 .tile .r{font-size:12px;color:var(--ink2);font-family:var(--mono);min-height:18px}
-.verdict{font-weight:600;padding:2px 8px;border-radius:3px;font-size:13px}
-.verdict.h{background:var(--fast);color:#fff}.verdict.s{background:var(--accent);color:#fff}
+.verdict{font-weight:600;padding:2px 8px;border-radius:3px;font-size:13px;color:#fff}
+.verdict.h{background:var(--fast)}.verdict.s{background:var(--accent)}.verdict.m{background:var(--mid)}
 .rules{display:flex;flex-direction:column;gap:5px;margin:0;padding:0;list-style:none}
 .rules li{display:grid;grid-template-columns:22px 1fr auto;gap:8px;align-items:center;padding:6px 8px;border:1px solid var(--line);border-radius:4px;font-size:13px;border-left:4px solid var(--line)}
-.rules li .n{font-family:var(--mono);color:var(--ink2)}
-.rules li .a{font-family:var(--mono);font-size:12px;color:var(--ink2)}
-.rules li.off{opacity:.4}
-.rules li.on{background:var(--accent-soft)}
+.rules li .n{font-family:var(--mono);color:var(--ink2)}.rules li .a{font-family:var(--mono);font-size:12px;color:var(--ink2)}
+.rules li.off{display:none}.rules li.on{background:var(--accent-soft)}
 .rules li.on.s0{border-left-color:var(--hold)}.rules li.on.s1{border-left-color:var(--fine)}.rules li.on.s2{border-left-color:var(--coarse)}.rules li.on.s3{border-left-color:var(--fast)}
 .bal{display:grid;grid-template-columns:110px 1fr 54px;gap:6px 8px;align-items:center;font-size:13px}
-.bal .t{height:12px;background:var(--bg);border-radius:2px;overflow:hidden;border:1px solid var(--line)}
-.bal .f{height:100%;background:var(--accent)}
+.bal .t{height:12px;background:var(--bg);border-radius:2px;overflow:hidden;border:1px solid var(--line)}.bal .f{height:100%;background:var(--accent)}
 .bal .num{font-family:var(--mono);text-align:right;font-variant-numeric:tabular-nums}
 .live{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;font-size:13px;margin-top:10px}
 .live span{font-family:var(--mono);font-variant-numeric:tabular-nums}
-.ctl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.ctl h3{margin-top:0}
-.row{display:grid;grid-template-columns:1fr 70px;gap:2px 8px;align-items:center;margin-bottom:10px}
-.row label{font-size:13px}
-.row output{font-family:var(--mono);font-size:13px;text-align:right;font-variant-numeric:tabular-nums}
-.row input[type=range]{grid-column:1/3;width:100%;accent-color:var(--accent)}
-.row small{grid-column:1/3;color:var(--ink2);font-size:12px}
-.chk{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin-bottom:10px}
-.chk input{margin-top:3px;accent-color:var(--accent)}
-.tw{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:13px}
+.ctl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.ctl h3{margin-top:0}
+.row{display:grid;grid-template-columns:1fr 110px;gap:2px 8px;align-items:center;margin-bottom:10px}
+.row label{font-size:13px}.row output{font-family:var(--mono);font-size:13px;text-align:right;font-variant-numeric:tabular-nums}
+.row input[type=range]{grid-column:1/3;width:100%;accent-color:var(--accent)}.row small{grid-column:1/3;color:var(--ink2);font-size:12px}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin-bottom:10px}.chk input{margin-top:3px;accent-color:var(--accent)}
+.tog{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}.tog button{text-align:left}.tog button b{font-family:var(--mono);margin-right:6px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}
 th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
-th:first-child,td:first-child{text-align:left}
-td{font-family:var(--mono)}td:first-child{font-family:var(--sans)}
-th{font-weight:600;color:var(--ink2)}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-ul.plain{margin:0;padding-left:18px;max-width:70ch}
-ul.plain li{margin-bottom:5px}
-@media (max-width:900px){.grid,.two{grid-template-columns:minmax(0,1fr)}.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.ctl,.props{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:640px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+th:first-child,td:first-child{text-align:left}td{font-family:var(--mono)}td:first-child{font-family:var(--sans)}th{font-weight:600;color:var(--ink2)}
+tr.sel td{background:var(--accent-soft)}
+ul.plain{margin:0 0 12px;padding-left:18px;max-width:72ch}ul.plain li{margin-bottom:5px}
+@media (max-width:900px){.grid,.ctl,.wi{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.pick{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
-  <h1>N117ZS governor hunting simulator <span class="ver">Version 2.1 &middot; 20 Nov 2026</span></h1>
-  <p>Rotax 916iS with Airmaster AP431 and AC300 controller, Takeoff mode at full throttle. The engine and propeller model is fitted to the aircraft's flight logs, and the governor rules are decoded from the controller's 50 Hz diagnostic log.</p>
-  <span class="note">Governor logic is inferred from logs. It is not Airmaster firmware, and its predictions for untested settings need a flight test.</span>
-  <p style="margin-top:8px;font-size:13px">Assumptions, method and results are set out in the accompanying paper. Changes in each version are listed at the foot of the page.</p>
+  <h1>N117ZS governor hunting simulator <span class="ver">Version 4.1 &middot; 8 Dec 2026</span></h1>
+  <p>Rotax 916iS with Airmaster AP431 and AC300 controller. Pick a firmware version and a situation, or switch to What-if to experiment. The engine and propeller model is fitted to the aircraft's flight logs; the governor rules are decoded from the controller's 50 Hz log.</p>
+  <p style="margin-top:8px"><span class="note">Governor logic is inferred from logs. It is not Airmaster firmware, and its predictions for untested cases need a flight test.</span></p>
 </header>
 
-<div class="bar" role="group" aria-label="Simulation">
-  <button id="pOld" aria-pressed="false">Firmware 10.139 as flown</button>
-  <button id="pCur" aria-pressed="true">Firmware 10.170 as flown</button>
-  <span id="custom" class="note" style="margin:0;display:none">Modified settings</span>
-  <span class="seg" role="group" aria-label="Controller mode"><button id="mTO" aria-pressed="true">Takeoff mode</button><button id="mCL" aria-pressed="false">Climb mode, 5400</button></span>
-  <span class="seg" role="group" aria-label="Engine and propeller model"><button id="pm1" aria-pressed="true">Engine model 1</button><button id="pm2" aria-pressed="false">Engine model 2</button><button id="pm3" aria-pressed="false">Engine model 3</button></span>
-  <label class="condl" for="cond">Flight condition (model 3)<select id="cond"></select></label>
-  <span class="sp"></span>
-  <button id="bump">Disturb RPM by &minus;80</button>
-  <button id="resetAll">Reset all settings</button>
-  <button id="restart">Restart run</button>
-  <button id="pause">Pause</button>
+<div class="seg" role="group" aria-label="Mode"><button id="mFw" aria-pressed="true">Firmware</button><button id="mWi" aria-pressed="false">What-if</button></div>
+
+<div class="pick">
+  <label for="gov"><span id="govLab">Firmware</span><select id="gov"></select></label>
+  <label for="sit">Situation<select id="sit"></select></label>
+</div>
+<div class="bar">
+  <button id="runAgain">Restart run</button><button id="pause">Pause</button><button id="bump">Disturb RPM by &minus;80</button>
+  <span id="custom" class="note" style="display:none">Modified settings</span>
 </div>
 
-<details class="panel" id="prop">
-  <summary><span class="sh">Proposed logic changes, not in any firmware</span><span class="ss" id="propState">None active</span></summary>
-  <p class="hint" style="margin:10px 0">Four changes to the governor logic. Changes 1 to 3 are explained and tested in the accompanying paper (section "Proposed logic changes"); change 4 is new in this version. Switch each on or off while the simulation runs, and watch the RPM swing and the two pitch motor tiles. Start from firmware 10.170. Try 1 alone, then 1 and 2, then add 4. Check each combination in Climb mode as well.</p>
-  <div class="props">
-    <div class="opt">
-      <button id="x1" aria-pressed="false"><b>1</b> Remove the fast-coarsen zone below the overspeed limit<small>The overspeed look-ahead stays</small></button>
-      <p class="hint">Firmware 10.170 coarsens fast whenever RPM is within 100 rpm of the overspeed limit and not falling. With the target at 5700 that zone starts at the target, so RPM cannot rest in the upper half of the deadband and is pushed down again every cycle. This change removes the zone. The look-ahead still coarsens fast when RPM is on course to reach the limit. In the model the swing falls from about 190 to about 75 rpm, the average returns to near the target, and the motor starts less often than today.</p>
-      <p class="hint">On or off. No adjustment.</p>
-    </div>
-    <div class="opt">
-      <button id="x2" aria-pressed="false"><b>2</b> Apply the deadband to predicted RPM<small>Uses rate of change in both directions</small></button>
-      <p class="hint">The deadband compares RPM now with the target. This change compares predicted RPM instead: RPM plus rate of change times the prediction time. The motor starts before RPM leaves the band and stops before RPM is back inside it, which damps the cycle. It needs change 1; with the fast-coarsen zone still in place it helps only partly. Rate of change is a noisy signal, so use it with change 4.</p>
-      <div class="row"><label for="pred">How far ahead it predicts, s</label><output id="oPred"></output><input type="range" id="pred" min="0" max="1.5" step="0.05"><small>The button sets 0.8 s. Moving the slider to zero switches this option off.</small></div>
-    </div>
-    <div class="opt">
-      <button id="x3" aria-pressed="false"><b>3</b> Proportional drive with rate damping<small>Replaces the deadband, so it switches 1 and 2 off</small></button>
-      <p class="hint">Sets the pitch motor speed continuously instead of on or off: speed = Kp &times; RPM error + Kd &times; rate of change, limited to the fastest speeds seen in the logs. The overspeed look-ahead stays. It gives the smallest swing in the model, but the motor runs most of the time, and change 4 only partly cures that.</p>
-      <div class="row"><label for="Kp">Gain on RPM error, units/s per rpm</label><output id="oKp"></output><input type="range" id="Kp" min="0.005" max="0.12" step="0.001"></div>
-      <div class="row"><label for="Kd">Gain on rate of change, units/s per rpm/s</label><output id="oKd"></output><input type="range" id="Kd" min="0" max="0.25" step="0.001"><small>These two apply only while option 3 is on.</small></div>
-    </div>
-    <div class="opt" id="opt4">
-      <button id="x4" aria-pressed="false"><b>4</b> Smooth the rate of change before using it<small>Applies to changes 2 and 3</small></button>
-      <p class="hint">Rate of change is the RPM difference over 0.1 s. With 4 rpm of noise on the RPM signal (assumed, not measured) that is about 57 rpm/s of noise in the rate. Changes 2 and 3 then switch the pitch motor on noise several hundred times a minute, in Climb as well as Takeoff. This change passes the rate through a first-order filter first. The cost is a somewhat larger swing.</p>
-      <div class="row"><label for="smooth">Smoothing time, s</label><output id="oSmooth"></output><input type="range" id="smooth" min="0" max="0.5" step="0.05"><small>The button sets 0.15 s. Zero switches it off. The overspeed look-ahead keeps the unsmoothed rate.</small></div>
+<section class="panel" id="wi" style="display:none">
+  <h2>What-if: experiments on top of the firmware</h2>
+  <p class="hint" style="margin-bottom:12px">Nothing here is in any Airmaster firmware. Change a setting and compare with the firmware as flown: the grey trace in the charts and the small figure under each tile.</p>
+  <div id="tune">
+    <h3 style="margin-top:0">Tune 10.189</h3>
+    <p class="hint" style="margin-bottom:10px">Firmware 10.189 sets the pitch motor speed from two terms: RPM error times PIGN, plus rate of change of RPM times PIDG. These are the two gains Airmaster can change by parameter. Their scaling is inferred from the 6 Dec 2026 log.</p>
+    <div class="wi">
+      <div class="row"><label for="pign">PIGN (Par 517), gain on RPM error</label><output id="oPign"></output><input type="range" id="pign" min="5" max="60" step="1"><small>As flown: 30. Higher pulls RPM to the target harder.</small></div>
+      <div class="row"><label for="pidg">PIDG (Par 518), gain on rate of change</label><output id="oPidg"></output><input type="range" id="pidg" min="0" max="400" step="5"><small>As flown: 150. Higher damps RPM movement more.</small></div>
     </div>
   </div>
-</details>
-
-<details class="panel" open>
-  <summary><span class="sh">The three engine and propeller models</span><span class="ss">Same governor rules in all three</span></summary>
-  <ul class="plain" style="margin-top:10px">
-    <li><b>Engine model 1: fitted as a whole.</b> The boost ramp, boost lag (0.49 s), rotating inertia (4.0 kg m2) and propeller load were all adjusted together until the simulated hunting matched the controller logs of both firmware versions. It matches those logs best near sea level. Its values are not measured one by one, so an error in one can be hidden by another.</li>
-    <li><b>Engine model 2: measured engine, Airmaster's figures.</b> The boost ramp and its 0.32 s lag come from the torque model (measured, and confirmed on the 20 Nov 2026 flight to 12,000 ft). Inertia (1.5 kg m2) and pitch motor timing are Airmaster's. Only the propeller terms and two delays were fitted. It fits the logs less closely and serves as a cross-check on model 1.</li>
-    <li><b>Engine model 3: model 2 with the propeller measured in flight.</b> Propeller load is taken from the 20 Nov 2026 flight as a function of RPM, blade pitch, air density and true airspeed (within 2% of logged power). Nothing was fitted to the hunting. It is the only model that responds to the flight condition selector: altitude, temperature, airspeed and throttle lever. It matches firmware 10.170 up to about 6,000 ft, gives too large a swing above that, and too large a swing on firmware 10.139.</li>
-  </ul>
-</details>
+  <div id="props">
+    <h3 style="margin-top:0">Our earlier proposals for 10.170</h3>
+    <p class="hint" style="margin-bottom:10px">Four logic changes we proposed in November, before 10.189 existed. Switch each on or off. In the current engine model they help less than first reported, and only change 3 (the idea 10.189 uses) gets close to 10.189.</p>
+    <div class="wi">
+      <div class="tog">
+        <button id="x1" aria-pressed="false"><b>1</b>Remove the fast-coarsen zone below the limit</button><div class="d">10.170 coarsens fast whenever RPM is within 100 rpm of the overspeed limit and not falling. At a 5700 target that starts at the target. This removes it.</div>
+        <button id="x2" aria-pressed="false"><b>2</b>Apply the deadband to predicted RPM</button><div class="d">The motor starts and stops on where RPM is heading, not where it is. Needs change 1.</div>
+        <button id="x3" aria-pressed="false"><b>3</b>Proportional drive with rate damping</button><div class="d">Motor speed set continuously from RPM error and rate of change. Replaces the deadband, so it switches 1 and 2 off.</div>
+        <button id="x4" aria-pressed="false"><b>4</b>Smooth the rate of change first</button><div class="d">Filters the rate signal used by changes 2 and 3 so noise does not start the motor.</div>
+      </div>
+      <div>
+        <div class="row"><label for="pred">Change 2: prediction time, s</label><output id="oPred"></output><input type="range" id="pred" min="0" max="1.5" step="0.05"></div>
+        <div class="row"><label for="Kp">Change 3: gain on RPM error</label><output id="oKp"></output><input type="range" id="Kp" min="0.005" max="0.2" step="0.001"></div>
+        <div class="row"><label for="Kd">Change 3: gain on rate of change</label><output id="oKd"></output><input type="range" id="Kd" min="0" max="0.25" step="0.001"><small>10.189 corresponds to about 0.129 and 0.065 in these units.</small></div>
+        <div class="row"><label for="smooth">Change 4: smoothing time</label><output id="oSmooth"></output><input type="range" id="smooth" min="0" max="0.5" step="0.05"></div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <div class="tiles" aria-live="off">
-  <div class="tile"><div class="l">Behaviour</div><div class="v" style="font-size:15px;padding:5px 0"><span id="verdict" class="verdict h">Hunting</span></div><div class="r" id="rV"></div></div>
-  <div class="tile"><div class="l">RPM swing</div><div class="v" id="tSwing">0</div><div class="r" id="rSwing"></div></div>
+  <div class="tile"><div class="l">Behaviour</div><div class="v" style="font-size:15px;padding:5px 0"><span id="verdict" class="verdict s">&nbsp;</span></div><div class="r" id="rV"></div></div>
+  <div class="tile"><div class="l" id="lSwing">RPM swing</div><div class="v" id="tSwing">0</div><div class="r" id="rSwing"></div></div>
   <div class="tile"><div class="l">Cycle time</div><div class="v" id="tPer">0</div><div class="r" id="rPer"></div></div>
+  <div class="tile"><div class="l">Peak RPM</div><div class="v" id="tPeak">0</div><div class="r" id="rPeak"></div></div>
+  <div class="tile"><div class="l" id="lOver">Time above 5800</div><div class="v" id="tOver">0</div><div class="r" id="rOver"></div></div>
   <div class="tile"><div class="l">Average RPM</div><div class="v" id="tMean">0</div><div class="r" id="rMean"></div></div>
-  <div class="tile"><div class="l">Time above 5800</div><div class="v" id="tOver">0</div><div class="r" id="rOver"></div></div>
-  <div class="tile"><div class="l">MAP range, inHg</div><div class="v" id="tMap" style="font-size:17px;padding:3px 0">0</div><div class="r" id="rMap"></div></div>
-  <div class="tile"><div class="l">Pitch changes per minute</div><div class="v" id="tStarts">0</div><div class="r" id="rStarts"></div></div>
+  <div class="tile"><div class="l" id="lStarts">Pitch changes per minute</div><div class="v" id="tStarts">0</div><div class="r" id="rStarts"></div></div>
   <div class="tile"><div class="l">Pitch motor running</div><div class="v" id="tRun">0</div><div class="r" id="rRun"></div></div>
 </div>
+<p class="hint" id="sitNote"></p>
 
 <div class="grid">
   <section class="panel">
-    <h2>Last 20 seconds</h2>
-    <canvas id="cRpm" data-h="300" style="height:300px" aria-label="Engine RPM against time with target, deadband and overspeed limit"></canvas>
-    <div class="cap"><span class="key"><span class="sw" style="background:var(--accent-soft);border:1px solid var(--accent)"></span>Deadband</span><span class="key"><span class="sw" style="background:var(--ramp)"></span>Boost ramp, <span id="rampCap">5527 to 5765</span> rpm</span><span class="key"><span class="sw" style="background:var(--fast)"></span>Overspeed limit and fast-coarsen zone</span></div>
+    <h2>RPM, pitch motor, manifold pressure, blade pitch</h2>
+    <canvas id="cRpm" data-h="300" style="height:300px" aria-label="Engine RPM against time with target and overspeed limit"></canvas>
+    <div class="cap"><span class="key"><span class="sw" style="background:var(--ink)"></span>Selected governor</span><span class="key" id="refKey"><span class="sw" style="background:var(--hold)"></span><span id="refName">Firmware 10.170 as flown</span></span><span class="key"><span class="sw" style="background:var(--accent-soft);border:1px solid var(--accent)"></span>Deadband</span><span class="key"><span class="sw" style="background:var(--ramp)"></span>Boost ramp, <span id="rampCap"></span> rpm</span></div>
     <canvas id="cDrive" data-h="22" style="height:22px" aria-label="Pitch motor state against time"></canvas>
     <div class="cap"><span>Pitch motor:</span><span class="key"><span class="sw" style="background:var(--fine)"></span>Fining</span><span class="key"><span class="sw" style="background:var(--coarse)"></span>Coarsening</span><span class="key"><span class="sw" style="background:var(--fast)"></span>Fast coarsening</span></div>
     <canvas id="cMap" data-h="135" style="height:135px" aria-label="Manifold pressure against time"></canvas>
     <div class="cap"><span>Manifold pressure, inHg</span></div>
     <canvas id="cPitch" data-h="135" style="height:135px" aria-label="Blade pitch against time"></canvas>
-    <div class="cap"><span>Blade pitch, controller units from start (up is coarser)</span></div>
+    <div class="cap"><span>Blade pitch, controller units of 0.1&deg; (up is coarser)</span></div>
   </section>
-
   <section class="panel">
-    <h2>Mechanism, live</h2>
+    <h2>Mechanism</h2>
     <h3 style="margin-top:0">Engine: measured boost curve</h3>
-    <canvas id="cBoost" data-h="190" style="height:190px" aria-label="Manifold pressure against RPM with the live operating point"></canvas>
+    <canvas id="cBoost" data-h="190" style="height:190px" aria-label="Manifold pressure against RPM with the operating point"></canvas>
     <div class="cap"><span>The dot is the engine now. On the ramp, more RPM brings more boost and more power.</span></div>
     <h3>Power balance</h3>
     <div class="bal">
@@ -211,187 +162,169 @@ ul.plain li{margin-bottom:5px}
       <div>RPM <span id="lN"></span></div><div>Rate <span id="lR"></span> rpm/s</div>
       <div>MAP <span id="lM"></span> inHg</div><div>Pitch rate <span id="lV"></span> units/s</div>
     </div>
-    <h3>Governor: rule in force</h3>
+    <h3>Governor: rules of the selected governor</h3>
     <ol class="rules" id="rules"></ol>
   </section>
 </div>
 
 <section class="panel">
-  <h2>Settings</h2>
-  <div class="ctl">
-    <div>
-      <h3>Parameters in the controller</h3>
-      <div class="row"><label for="tgt">Takeoff RPM (Par 110)</label><output id="oTgt"></output><input type="range" id="tgt" min="5300" max="5750" step="10"></div>
-      <div class="chk"><input type="checkbox" id="ovsOn"><label for="ovsOn">Overspeed logic active (Par 511 not zero)</label></div>
-      <div class="row"><label for="ovs">Overspeed limit (Par 511)</label><output id="oOvs"></output><input type="range" id="ovs" min="5750" max="5900" step="10"></div>
-      <div class="row" style="grid-template-columns:1fr 110px"><label for="db">Dead Band (Par 201)</label><output id="oDb"></output><input type="range" id="db" min="20" max="120" step="1"><small>After the arrow: where the pitch motor actually switches. With Par 201 = 60 the logs show &plusmn;46 rpm on 10.170 and about &plusmn;58 on 10.139. Other values assume the same proportion, which is not confirmed.</small></div>
-    </div>
-    <div>
-      <h3>Inside the firmware</h3>
-      <div class="row"><label for="margin">Fast-coarsen zone below the limit, rpm</label><output id="oMargin"></output><input type="range" id="margin" min="0" max="200" step="5"></div>
-      <div class="row"><label for="look">Overspeed look-ahead, s</label><output id="oLook"></output><input type="range" id="look" min="0" max="1.5" step="0.05"></div>
-      <div class="row"><label for="vfast">Fast coarsening speed, units/s</label><output id="oVfast"></output><input type="range" id="vfast" min="4" max="40" step="1"></div>
-      <div class="row"><label for="spd">Normal drive speed, &times; logged</label><output id="oSpd"></output><input type="range" id="spd" min="0.2" max="2" step="0.05"></div>
-    </div>
-    <div>
-      <h3>What-if</h3>
-      <div class="chk"><input type="checkbox" id="ramp"><label for="ramp">Boost rises with RPM, as measured. Untick to hold MAP at 48.3 inHg and see the governor alone.</label></div>
-    </div>
-  </div>
+  <h2 id="cmpTitle">All firmware versions in this situation</h2>
+  <div class="tw"><table id="cmp"><thead><tr id="cmpHead"></tr></thead><tbody></tbody></table></div>
+  <p class="hint" style="margin-top:10px" id="cmpHint"></p>
 </section>
 
-<div class="two">
-  <section class="panel">
-    <h2>Model against the logs</h2>
-    <div class="tw"><table id="val"><thead><tr><th>Takeoff, target 5700</th><th>10.139 log</th><th>10.139 model</th><th>10.170 log</th><th>10.170 model</th></tr></thead><tbody></tbody></table></div>
-    <p style="font-size:13px;color:var(--ink2);margin:10px 0 0;max-width:70ch">Log figures are medians from the controller's 50 Hz record: 46 Takeoff segments on 10.139 and one on 10.170 (11 Nov 2026). Model figures are computed in this page when it loads. Climb at 5400 rpm is steady in both the logs and the model. Logged pitch changes per minute and motor running time are counted from the same record. The model columns follow the engine model selected at the top of the page.</p>
-  </section>
-  <section class="panel">
-    <h2>What it shows, and limits</h2>
-    <ul class="plain">
-      <li>At full throttle MAP rises from about 43 to 50 inHg across the boost ramp: 5527 to 5765 rpm in engine model 1, 5532 to 5799 rpm in model 2. In flight, engine power then grows with RPM about as fast as propeller load, so RPM barely settles on its own.</li>
-      <li>On 10.139 a plain deadband of about &plusmn;58 rpm hunts on that ramp. With the ramp removed it is steady.</li>
-      <li>On 10.170 the overspeed logic begins 100 rpm below Par 511. With the target at 5700 it begins at the target, so the upper half of the deadband is gone. With the ramp removed it still hunts in engine model 1 and settles about 30 rpm below the target in model 2, so that result depends on the engine and propeller values.</li>
-      <li>Proposed change 1 removes the rule that takes away the upper deadband. Change 2 adds rate damping to the existing logic. Change 3 replaces the on/off deadband with a continuous drive. Rate of change is already computed by the firmware.</li>
-      <li>Changes 2 and 3 act on rate of change, which is noisy. Without change 4 the model's pitch motor starts or reverses several hundred times a minute. The noise level (4 rpm per sample) is assumed, not measured, and the motor counts scale with it.</li>
-      <li>Switching to Climb mode moves the target to 5400 rpm, below the ramp and clear of the overspeed zone. The hunting stops with the throttle untouched, as in flight.</li>
-      <li>Three engine and propeller models are offered and described at the top of the page. Results that hold in all of them are the ones to rely on: no parameter setting stops the hunting at takeoff power, change 1 cuts it, and changes 1, 2 and 4 together make it steady without working the pitch motor harder than today.</li>
-      <li>Engine models 1 and 2 are fitted to two firmware versions near sea level and have no altitude, temperature or airspeed effects. Engine model 3 has them through the flight condition selector, but it does not reproduce the smaller swing logged above about 6,000 ft, so its altitude trend is not yet right. No ground roll and no throttle transients in any model.</li>
-      <li>Pitch is in controller units. The decoded rules match the logged motor state on 96 to 97% of samples.</li>
-    </ul>
-  </section>
-  <section class="panel" style="grid-column:1/-1">
-    <h2>Changes in version 2.1 (20 Nov 2026), since version 2 (19 Nov 2026)</h2>
-    <ul class="plain" style="margin-bottom:12px">
-      <li><b>Engine model 3 and the flight condition selector.</b> Model 3 is model 2 with the propeller load measured on the 20 Nov 2026 test flight. The selector sets altitude, temperature, true airspeed and throttle lever to one of seven conditions flown that day, and the tiles show the logged figures for that condition. Choosing a condition switches to model 3.</li>
-      <li><b>Descriptions of the three models</b> at the top of the page.</li>
-    </ul>
-    <div class="tw"><table><thead><tr><th>Firmware 10.170, target 5700</th><th>Flight swing, rpm</th><th>Model 3 swing</th><th>Flight cycle, s</th><th>Model 3 cycle</th></tr></thead><tbody>
-      <tr><td>Takeoff, near sea level, 87 KTAS</td><td>191</td><td>186</td><td>2.6</td><td>2.6</td></tr>
-      <tr><td>3,000 ft climb, 95 KTAS</td><td>182</td><td>180</td><td>2.5</td><td>2.6</td></tr>
-      <tr><td>6,000 ft climb, 110 KTAS</td><td>150</td><td>166</td><td>2.4</td><td>2.5</td></tr>
-      <tr><td>9,000 ft climb, 103 KTAS</td><td>128</td><td>171</td><td>2.2</td><td>3.0</td></tr>
-      <tr><td>12,000 ft climb, 110 KTAS</td><td>126</td><td>175</td><td>2.1</td><td>3.2</td></tr>
-      <tr><td>5,800 ft level, 144 KTAS, throttle 100%</td><td>121</td><td>141</td><td>2.1</td><td>2.2</td></tr>
-      <tr><td>5,800 ft level, 147 KTAS, throttle 96%</td><td>117</td><td>163</td><td>2.1</td><td>2.3</td></tr>
-    </tbody></table></div>
-    <p style="font-size:13px;color:var(--ink2);margin:10px 0 12px;max-width:70ch">Means of 12 noise seeds, 60 s each. Flight figures are from the controller's 50 Hz record of 20 Nov 2026, with the same statistic as the model. At the takeoff condition models 1 and 2 give 188 and 157 rpm.</p>
-    <ul class="plain">
-      <li><b>What model 3 gets right.</b> With no value fitted to the hunting, it matches firmware 10.170 near sea level and at 3,000 ft, and it shows the smaller swing at higher airspeed. The measured propeller load rises with about the 3.6th power of RPM in the climb, the cube when static, and more steeply at high airspeed.</li>
-      <li><b>What it gets wrong.</b> Above about 6,000 ft the flight swing falls to 126 rpm and the cycle shortens; model 3 stays near 170 rpm and slows. At 96% throttle it keeps hunting, as flown, but too strongly. On firmware 10.139 it gives a swing of about 430 rpm at this flight's temperature and 260 to 300 at 25 C, against 218 logged. The cause of the altitude trend is not identified.</li>
-      <li><b>What still holds in all three models.</b> Firmware 10.170 hunts as flown. Climb at 5400 and a target of 5500 are steady. A target of 5600 with Dead Band 50 still hunts. Change 1 cuts the swing (94 rpm in model 3). Changes 1, 2 and 4 together are steady (64 rpm range, about 105 pitch changes a minute in model 3).</li>
-      <li><b>Engine model check.</b> On the 20 Nov flight the boost ramp and its 0.32 s lag predicted manifold pressure to 0.4 inHg rms from sea level to 12,000 ft. The throttle lever lowers the whole ramp: by 2.2, 2.8, 4.5 and 7.8 inHg at 99, 98, 97 and 96%, measured at 5,800 ft only.</li>
-      <li><b>Unchanged.</b> Engine models 1 and 2, the governor rules, the presets and proposed changes 1 to 4.</li>
-    </ul>
-  </section>
-  <section class="panel" style="grid-column:1/-1">
-    <h2>Changes in version 2 (19 Nov 2026), since version 1.1 (16 Nov 2026)</h2>
-    <ul class="plain" style="margin-bottom:12px">
-      <li><b>Engine model 2, selectable at the top.</b> A second engine and propeller model built from independent figures where they exist. Engine model 1 is the model of versions 1 and 1.1, unchanged, and remains the default because it matches the logs more closely.</li>
-    </ul>
-    <div class="tw"><table><thead><tr><th>Value</th><th>Engine model 1</th><th>Engine model 2</th><th>Source for model 2</th></tr></thead><tbody>
-      <tr><td>Boost ramp</td><td>5527 to 5765 rpm, top 50.0 inHg</td><td>5532 to 5799 rpm, top 50.5 inHg</td><td>Torque model v1.1, from 50 Hz controller RPM and AXIS MAP</td></tr>
-      <tr><td>Boost lag</td><td>0.49 s (fitted)</td><td>0.32 s</td><td>Measured in the same fit</td></tr>
-      <tr><td>Rotating inertia at the propeller</td><td>4.0 kg m2 (implied by the fit)</td><td>1.5 kg m2</td><td>Airmaster estimate, Nov 2026</td></tr>
-      <tr><td>Pitch motor response</td><td>Lag of 0.08 s on 10.139, 0.12 s on 10.170</td><td>0.10 s dead time, then 0.1 s rise, same on both</td><td>Airmaster, Nov 2026</td></tr>
-      <tr><td>RPM sensing delay</td><td>None</td><td>0.08 s</td><td>Fitted to the logs</td></tr>
-      <tr><td>Propeller load against RPM, exponent</td><td>4.04</td><td>3.98</td><td>Fitted to the logs</td></tr>
-      <tr><td>Pitch authority, per controller unit</td><td>0.0211</td><td>0.0115</td><td>Fitted to the logs</td></tr>
-    </tbody></table></div>
-    <div class="tw" style="margin-top:14px"><table><thead><tr><th>Takeoff, target 5700</th><th>10.139 log</th><th>Model 1</th><th>Model 2</th><th>10.170 log</th><th>Model 1</th><th>Model 2</th></tr></thead><tbody>
-      <tr><td>Swing, rpm</td><td>218</td><td>241</td><td>256</td><td>194</td><td>190</td><td>157</td></tr>
-      <tr><td>Cycle time, s</td><td>3.7</td><td>3.9</td><td>4.4</td><td>2.8</td><td>2.6</td><td>2.4</td></tr>
-      <tr><td>Time above 5800</td><td>12%</td><td>15%</td><td>15%</td><td>0%</td><td>0%</td><td>0%</td></tr>
-      <tr><td>Pitch changes per minute</td><td>31</td><td>31</td><td>31</td><td>144</td><td>187</td><td>163</td></tr>
-      <tr><td>Pitch motor running</td><td>51%</td><td>60%</td><td>57%</td><td>76%</td><td>76%</td><td>70%</td></tr>
-    </tbody></table></div>
-    <div class="tw" style="margin-top:14px"><table><thead><tr><th>Firmware 10.170, target 5700</th><th>Swing, model 1</th><th>Swing, model 2</th><th>Pitch changes per minute, model 1</th><th>Model 2</th></tr></thead><tbody>
-      <tr><td>As flown</td><td>190</td><td>155</td><td>190</td><td>190</td></tr>
-      <tr><td>Change 1</td><td>75</td><td>75</td><td>70</td><td>70</td></tr>
-      <tr><td>Changes 1 + 2</td><td>30</td><td>29</td><td>850</td><td>850</td></tr>
-      <tr><td>Changes 1 + 2 + 4 (0.15 s)</td><td>55</td><td>59</td><td>60</td><td>62</td></tr>
-      <tr><td>Change 3</td><td>20</td><td>36</td><td>900</td><td>740</td></tr>
-      <tr><td>Changes 3 + 4 (0.15 s)</td><td>22</td><td>38</td><td>560</td><td>430</td></tr>
-      <tr><td>Target 5600, Dead Band 50</td><td>250</td><td>186</td><td>&nbsp;</td><td>56</td></tr>
-      <tr><td>Boost ramp removed</td><td>about 100, hunting</td><td>12, steady</td><td>&nbsp;</td><td>8</td></tr>
-    </tbody></table></div>
-    <p style="font-size:13px;color:var(--ink2);margin:10px 0 12px;max-width:70ch">Means of 4 noise seeds. Log figures are from the controller's 50 Hz record. Steady cases show the RPM range over the run.</p>
-    <ul class="plain">
-      <li><b>How well model 2 fits.</b> Less closely than model 1. Its cycle is faster than logged on 10.170 and its swing there is about 20% low. On 10.139 its hunting pauses at times, which the logs do not show. It is offered as a cross-check on model 1, not as a replacement.</li>
-      <li><b>What holds in both models.</b> Firmware 10.170 hunts as flown. A target of 5600 with Dead Band 50 still hunts, and 5500 is steady. Change 1 leaves a swing of about 75 rpm. Changes 1, 2 and 4 together are steady with about 60 pitch changes a minute. Climb at 5400 is steady.</li>
-      <li><b>What differs.</b> With the boost ramp removed, 10.170 still hunts in model 1 and is steady in model 2. Change 3 gives a larger swing in model 2.</li>
-      <li><b>Stability with the blade held still.</b> Airmaster's bench model finds RPM error doubling in 1.3 to 1.5 s on the ramp. Model 2 gives 1.3 s when propeller load rises with the cube of RPM, as for a static propeller. With the exponent the flight logs require (about 4), neither model diverges with the blade held still. The difference between static and in-flight propeller load is unresolved.</li>
-      <li><b>Logged pitch motor figures.</b> Counted from the 50 Hz record and shown in the tiles and in "Model against the logs": 31 pitch changes a minute and motor running 51% of the time on 10.139; 144 and 76% on 10.170.</li>
-      <li><b>Governor rules unchanged.</b> A reading of the overspeed rule that requires RPM to be rising at a set rate, with a shorter look-ahead, was tested against the 10.170 record. Agreement with the logged motor state fell from 95.8% to 88.8%, so the rules of version 1 are kept.</li>
-      <li><b>Not yet included.</b> Airmaster's description of the controller as proportional plus derivative, the take-off blade angle setting of firmware 10.182, throttle movement, the fine stop, and conversion of pitch units to degrees.</li>
-    </ul>
-  </section>
-  <section class="panel" style="grid-column:1/-1">
-    <h2>Changes in version 1.1 (16 Nov 2026), since version 1 (13 Nov 2026)</h2>
-    <div class="tw"><table><thead><tr><th>Model figures</th><th>Takeoff 5700: RPM swing</th><th>Takeoff: pitch changes per minute</th><th>Takeoff: motor running</th><th>Climb 5400: pitch changes per minute</th></tr></thead><tbody>
-      <tr><td>10.139 as flown</td><td>240</td><td>30</td><td>65%</td><td>0</td></tr>
-      <tr><td>10.170 as flown</td><td>190</td><td>190</td><td>80%</td><td>0</td></tr>
-      <tr><td>Change 1</td><td>75</td><td>70</td><td>6%</td><td>0</td></tr>
-      <tr><td>Changes 1 + 2</td><td>30</td><td>850</td><td>36%</td><td>850</td></tr>
-      <tr><td>Changes 1 + 2 + 4 (0.15 s)</td><td>55</td><td>60</td><td>4%</td><td>0</td></tr>
-      <tr><td>Change 3</td><td>20</td><td>900</td><td>85%</td><td>900</td></tr>
-      <tr><td>Changes 3 + 4 (0.15 s)</td><td>22</td><td>560</td><td>70%</td><td>630</td></tr>
-    </tbody></table></div>
-    <p style="font-size:13px;color:var(--ink2);margin:10px 0 12px;max-width:70ch">Rounded means of 4 noise seeds, 2 minutes each, computed with this page's model. A pitch change is counted each time the pitch motor begins driving or reverses.</p>
-    <ul class="plain">
-      <li><b>Pitch motor tiles.</b> Two new read-outs: pitch changes per minute and the share of time the motor is running, over the last 20 seconds. Pitch changes per minute is also a row in the "Model against the logs" table; the logged values have not been counted yet. Version 1 reported only RPM swing and pitch travel, which hid how often a logic change starts and reverses the motor.</li>
-      <li><b>Change 4, rate smoothing.</b> New option and slider. It filters rate of change before changes 2 and 3 use it. It is off by default, so changes 2 and 3 behave as in version 1 until it is switched on.</li>
-      <li><b>What the new read-outs show.</b> Changes 1 + 2 and change 3 as first proposed cut the swing but switch the motor 850 to 900 times a minute, in Climb as well, where the motor is idle today. Change 1 alone does not. Changes 1 + 2 with 0.15 s of smoothing bring pitch changes below the model's figure for 10.170 as flown and leave Climb idle, with a swing of about 55 rpm. Smoothing only partly helps change 3.</li>
-      <li><b>Longer descriptions</b> of each proposed change: what it does, why, and its cost.</li>
-      <li><b>Wording.</b> The statement that 10.170 still hunts with the boost ramp removed is now marked as dependent on the fitted model values.</li>
-      <li><b>Reset all settings.</b> New button. It restores the selected firmware's settings, switches every proposed change off and returns to Takeoff mode. "Restart" is renamed "Restart run": it restarts the simulation and keeps the settings.</li>
-      <li><b>Unchanged.</b> The engine and propeller model and the decoded firmware rules. Figures for both firmware versions as flown are the same as in version 1.</li>
-    </ul>
-  </section>
-</div>
-</div>
+<details class="panel">
+  <summary><span class="sh">Advanced settings</span><span class="ss">Controller parameters, engine model</span></summary>
+  <div class="ctl">
+    <div>
+      <h3>Parameters</h3>
+      <div class="row"><label for="tgt">Takeoff RPM (Par 110)</label><output id="oTgt"></output><input type="range" id="tgt" min="5300" max="5750" step="10"></div>
+      <div class="row"><label for="db">Dead Band (Par 201)</label><output id="oDb"></output><input type="range" id="db" min="20" max="120" step="1"><small>With Par 201 = 60 the logs show &plusmn;46 rpm on 10.170 and about &plusmn;58 on 10.139.</small></div>
+      <div class="chk"><input type="checkbox" id="ovsOn"><label for="ovsOn">Overspeed look-ahead active</label></div>
+      <div class="row"><label for="ovs">Overspeed limit (Par 511)</label><output id="oOvs"></output><input type="range" id="ovs" min="5750" max="5900" step="10"></div>
+      <div class="row"><label for="look">Overspeed look-ahead, s</label><output id="oLook"></output><input type="range" id="look" min="0" max="1.5" step="0.05"></div>
+      <div class="row"><label for="margin">Fast-coarsen zone below the limit, rpm (10.170)</label><output id="oMargin"></output><input type="range" id="margin" min="0" max="200" step="5"></div>
+    </div>
+    <div>
+      <h3>Model</h3>
+      <label for="model" style="font-size:13px">Engine and propeller model</label>
+      <select id="model" style="margin:4px 0 6px"><option value="m4">Model 4: recalibrated on 10.170 and 10.189</option><option value="m3">Model 3: propeller measured in flight</option><option value="m2">Model 2: measured engine, Airmaster figures</option><option value="m1">Model 1: fitted to the hunting as a whole</option></select>
+      <p class="hint" id="modelNote" style="margin-bottom:10px"></p>
+      <div class="chk"><input type="checkbox" id="ramp"><label for="ramp">Boost rises with RPM, as measured. Untick to hold MAP at 48.3 inHg and see the governor alone.</label></div>
+      <button id="reset">Reset all settings</button>
+    </div>
+  </div>
+</details>
 
+<details class="panel">
+  <summary><span class="sh">Evidence and limits</span><span class="ss">Model against the logs, what to trust</span></summary>
+  <h3 style="margin-top:0">Steady takeoff at full throttle: flight log against <span id="valModel"></span></h3>
+  <div class="tw"><table id="val"><thead><tr><th>Target 5700</th><th>10.139 log</th><th>model</th><th>10.170 log</th><th>model</th><th>10.189 log</th><th>model</th></tr></thead><tbody></tbody></table></div>
+  <p class="hint" style="margin:10px 0 12px">Logs: 10.139, 46 takeoff segments before 11 Nov 2026; 10.170, takeoff of 20 Nov 2026; 10.189, climb at 2,300 to 4,100 ft on 6 Dec 2026. Model figures are computed in this page (3 noise seeds, near sea level, 87 KTAS).</p>
+  <h3>Events</h3>
+  <div class="tw"><table><thead><tr><th>Cruise to Takeoff with the throttle coming up</th><th>Flight</th><th>Model 4</th></tr></thead><tbody>
+    <tr><td>10.170, 20 Nov 2026: peak RPM, time above 5800</td><td>5851, 0.46 s</td><td>5861, 0.56 s</td></tr>
+    <tr><td>10.189, 6 Dec 2026: peak RPM, time above 5800</td><td>5745, none</td><td>5725, none</td></tr>
+    <tr><td>Static full-throttle RPM on the fine stop</td><td>5390 to 5450</td><td>5406</td></tr>
+  </tbody></table></div>
+  <h3>Altitude, firmware 10.170 (20 Nov 2026)</h3>
+  <div class="tw"><table><thead><tr><th>Swing, rpm</th><th>Takeoff</th><th>3,000 ft</th><th>6,000 ft</th><th>9,000 ft</th><th>12,000 ft</th></tr></thead><tbody>
+    <tr><td>Flight</td><td>191</td><td>182</td><td>150</td><td>128</td><td>126</td></tr>
+    <tr><td>Model 4</td><td>219</td><td>206</td><td>188</td><td>205</td><td>210</td></tr>
+  </tbody></table></div>
+  <h3>What to trust</h3>
+  <ul class="plain">
+    <li><b>10.189 law.</b> Decoded from the 6 Dec 2026 log: motor drive = PIGN/100 &times; error (softened for large errors) + PIDG/1000 &times; rate of change, hold when small. It matches the logged motor level with R&sup2; 0.989 and the drive direction on 99 to 100% of samples. The scaling of PIGN and PIDG is inferred, not confirmed by Airmaster.</li>
+    <li><b>Engine model 4</b> reproduces the residual 58 rpm oscillation of 10.189 and the hunting of 10.170 with one set of values. To do so it needs about 0.23&deg; of reversal play in the pitch drive. That play is an equivalent value: the log cannot show it, and a lag in propeller load could act the same way.</li>
+    <li><b>Good:</b> 10.170 and 10.189 in Takeoff near sea level to 3,000 ft, and the Cruise to Takeoff event on both.</li>
+    <li><b>Poor:</b> 10.139 (swing about twice the logged value), 10.170 above about 6,000 ft (model too large), and pitch motor activity of 10.189 in Climb (model 53% running, logged 10%).</li>
+    <li><b>Assumed:</b> 4 rpm of noise on the RPM signal; engine response below 96% throttle lever; propeller load between static and about 75 KTAS; that 10.189 keeps the overspeed look-ahead of 10.170 (RPM never came near 5800 on the 6 Dec flight).</li>
+    <li><b>Proposed changes (What-if mode).</b> With the play of model 4, change 1 leaves about 170 rpm of swing and changes 1 + 2 + 4 about 90 to 110 rpm; models 1 to 3 had them at 75 and steady. Only the continuous drive (change 3, or 10.189 itself) gets below 70 rpm. Treat the earlier claims for changes 1, 2 and 4 as unconfirmed.</li>
+  </ul>
+</details>
+
+<details class="panel">
+  <summary><span class="sh">Version history</span><span class="ss">Versions 1 to 4</span></summary>
+  <h3 style="margin-top:0">Version 4.1 (8 Dec 2026)</h3>
+  <ul class="plain">
+    <li><b>Two modes.</b> Firmware shows only what flew: 10.189, 10.170 and 10.139. What-if holds the experiments: the PIGN and PIDG sliders when starting from 10.189, and our four earlier proposals when starting from 10.170, each with a short description.</li>
+    <li><b>Baseline in What-if.</b> The grey trace, the small figure under each tile and the comparison table show the unmodified firmware you started from.</li>
+    <li><b>Moved.</b> The proposed changes are no longer in the firmware list, and their controls and the PIGN and PIDG sliders left Advanced settings.</li>
+    <li><b>Single file.</b> The page is one self-contained HTML file again.</li>
+    <li><b>Unchanged.</b> Engine models, firmware rules and all figures.</li>
+  </ul>
+  <h3>Version 4 (7 Dec 2026)</h3>
+  <ul class="plain">
+    <li><b>Firmware 10.189</b> added as a governor, with its control law decoded from the 6 Dec 2026 flight log, and PIGN and PIDG sliders under Advanced settings.</li>
+    <li><b>Engine model 4</b>, now the default: model 3 recalibrated on 10.170 and 10.189 together (reversal play 0.23&deg;, inertia 1.2 kg m2, pitch motor dead time 0.08 s, 10.170 normal drive speed &times;1.2). Models 1 to 3 remain under Advanced settings.</li>
+    <li><b>Simpler page.</b> One Governor list and one Situation list replace the firmware buttons, mode buttons, proposed-change panel, flight-condition list and scenarios panel. Events are drawn in the same charts as the steady runs. A table compares all governors in the chosen situation.</li>
+    <li><b>Removed from the top:</b> the flight-condition selector (the altitude comparison is now a table under Evidence), the fast-coarsen speed and drive-speed sliders, and the MAP range tile (replaced by Peak RPM).</li>
+    <li><b>Changed result.</b> In model 4 the proposed changes 1 and 1 + 2 + 4 leave a swing of about 170 and 100 rpm; they no longer make Takeoff steady. See Evidence and limits.</li>
+    <li><b>Swing</b> is now the mean peak minus mean trough of RPM smoothed over 0.3 s, the measure used for the flight logs. Earlier versions used the median of raw peaks and counted only cycles of 60 rpm or more.</li>
+  </ul>
+  <h3>Version 3 (3 Dec 2026)</h3>
+  <ul class="plain"><li>Takeoff and throttle scenarios: takeoff roll, go-around, Cruise to Takeoff, Takeoff to Climb, throttle step. Moving throttle lever, fine stop at 193 units, static propeller load, overspeed look-ahead limited to within 200 rpm of the limit.</li></ul>
+  <h3>Version 2.1 (20 Nov 2026)</h3>
+  <ul class="plain"><li>Engine model 3 with the propeller load measured on the 20 Nov 2026 flight, and the flight-condition selector.</li></ul>
+  <h3>Version 2 (19 Nov 2026)</h3>
+  <ul class="plain"><li>Engine model 2 from the measured boost ramp and Airmaster's figures for inertia and pitch motor timing. Logged pitch motor figures added.</li></ul>
+  <h3>Version 1.1 (16 Nov 2026)</h3>
+  <ul class="plain"><li>Pitch motor tiles (changes per minute, running time), proposed change 4 (rate smoothing), Reset all settings.</li></ul>
+  <h3>Version 1 (13 Nov 2026)</h3>
+  <ul class="plain"><li>First version: engine model 1, firmware 10.139 and 10.170 rules decoded from the logs, proposed changes 1 to 3.</li></ul>
+  <p class="hint">Full notes and tables for each earlier version are kept with the project documents.</p>
+</details>
+</div>
 <script>
-// Simulator core. Plant fitted to N117ZS logs; governor rules inferred from 50 Hz AC300 logs.
+// Version 4. Simulator core. Plant fitted to N117ZS logs; governor rules inferred from 50 Hz AC300 logs.
 const DT = 0.02;
 const PLANTS = {
   m1: { J: 3.9962, kap: 0.021061, n: 4.04143, taub: 0.49466, tauth: 0.17754, P0: 105.438, lo: 43.15, hi: 50.0, r0: 5527, r1: 5765, noise: 4, dead: 0, tauM: 0, rdel: 0 },
   m2: { J: 1.5, kap: 0.01153, n: 3.9762, taub: 0.32, tauth: 0.0284, P0: 105.7, lo: 43.11, hi: 50.5, r0: 5532, r1: 5799, noise: 4, dead: 0.10, tauM: 0.045, rdel: 0.08 },
-  m3: { J: 1.5, kap: 0.01153, n: 3.9762, taub: 0.32, tauth: 0.0284, P0: 105.7, lo: 43.11, hi: 50.5, r0: 5532, r1: 5799, noise: 4, dead: 0.10, tauM: 0.045, rdel: 0.08, prop: { th0: 230, b: [4.78014, 0.00885787, -0.533575, 0.0146331, -0.987734, -0.0000541967] } }
+  m3: { J: 1.5, kap: 0.01153, n: 3.9762, taub: 0.32, tauth: 0.0284, P0: 105.7, lo: 43.11, hi: 50.5, r0: 5532, r1: 5799, noise: 4, dead: 0.10, tauM: 0.045, rdel: 0.08, thFine: 193, cStat: 0.09, prop: { th0: 230, b: [4.78014, 0.00885787, -0.533575, 0.0146331, -0.987734, -0.0000541967] } }
 };
+// Engine model 4 (7 Dec 2026): model 3 recalibrated on firmware 10.170 and 10.189 together. Adds reversal play in the pitch drive.
+PLANTS.m4 = { ...PLANTS.m3, J: 1.2, tauth: 0.024, dead: 0.08, tauM: 0.05, rdel: 0.08, play: 2.3, spdK: 1.2 };
 const PRESETS = {
   old: { tgt: 5700, upOn: 58, upOff: 53, dnOn: 57, dnOff: 45, ovsOn: false, ovs: 5800, look: 0.65, margin: 100, antf: 0, spd: 1, vfast: 28, tau: 0.08, ramp: true, rule2: true, pred: 0, pd: false, Kp: 0.031, Kd: 0.089, smooth: 0 },
-  cur: { tgt: 5700, upOn: 46, upOff: 44, dnOn: 46, dnOff: 44, ovsOn: true, ovs: 5800, look: 0.65, margin: 100, antf: 0, spd: 1, vfast: 28, tau: 0.12, ramp: true, rule2: true, pred: 0, pd: false, Kp: 0.031, Kd: 0.089, smooth: 0 }
+  trim: { la: 200, trim: true, pign: 30, pidg: 150, tgt: 5700, upOn: 0, upOff: 0, dnOn: 0, dnOff: 0, ovsOn: true, ovs: 5800, look: 0.65, margin: 100, antf: 0, spd: 1, vfast: 28, tau: 0.12, ramp: true, rule2: false, pred: 0, pd: false, Kp: 0.031, Kd: 0.089, smooth: 0 },
+  cur: { la: 200, tgt: 5700, upOn: 46, upOff: 44, dnOn: 46, dnOff: 44, ovsOn: true, ovs: 5800, look: 0.65, margin: 100, antf: 0, spd: 1, vfast: 28, tau: 0.12, ramp: true, rule2: true, pred: 0, pd: false, Kp: 0.031, Kd: 0.089, smooth: 0 }
 };
+// Throttle lever (percent) to MAP. 96 to 100% measured on 20 Nov 2026 at 5,800 ft; below 96% assumed linear to 12 inHg at idle.
+const LEVER = [[96, -7.8], [97, -4.5], [98, -2.8], [99, -2.2], [100, 0]];
+function leverMap(full, lever) {
+  if (lever >= 100) return full;
+  if (lever >= 96) { const i = Math.min(3, Math.floor(lever - 96)), f = lever - 96 - i; return full + LEVER[i][1] + f * (LEVER[i + 1][1] - LEVER[i][1]); }
+  return 12 + (full - 7.8 - 12) * Math.max(0, lever) / 96;
+}
 function mulberry(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 function makeSim(seed, plant) {
   const PLANT = plant || PLANTS.m1;
   const rnd = mulberry(seed || 1);
   const gauss = () => { let u = 0, v = 0; while (u === 0) u = rnd(); v = rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
-  const s = { N: 5670, m: 0, th: 0, the: 0, v: 0, st: 0, rule: 5, hist: [5670, 5670, 5670, 5670, 5670, 5670], pe: 0, pp: 0, rate: 0, t: 0, rf: 0, rp: 0, ub: [], nb: [], P: PLANT };
+  const s = { N: 5670, m: 0, th: 0, the: 0, v: 0, st: 0, rule: 5, hist: [5670, 5670, 5670, 5670, 5670, 5670], pe: 0, pp: 0, rate: 0, t: 0, rf: 0, rp: 0, ub: [], nb: [], P: PLANT, lever: null, r8: 0, h8: [] };
   // Version 2.1: flight condition (env: h in 1000 ft, T in degC, tas in knots), throttle offset on MAP (off, inHg), measured propeller load (prop).
-  const ENV = PLANT.env || null, PR = PLANT.prop || null, off = PLANT.off || 0;
-  const sig = ENV ? Math.pow(1 - 6.8756e-6 * ENV.h * 1000, 5.2559) * 288.15 / (ENV.T + 273.15) : 1;
-  const dlo = ENV ? 0.208 * ENV.h + 0.100 * (ENV.T - 15) : 0, dpe = ENV ? -0.12332 * (ENV.T - 15) - 0.07334 * ENV.h : 0;
-  const lnCp = (th, N) => { const j = (ENV ? ENV.tas : 87) / N * 57 - 1, t = th - PR.th0, b = PR.b; return b[0] + b[1] * t + b[2] * j + b[3] * t * j + b[4] * j * j + b[5] * t * t; };
-  const load = (th, N) => PR ? sig * Math.pow(N / 5700, 3) * Math.exp(lnCp(th, N)) : PLANT.P0 * Math.pow(N / 5700, PLANT.n) * Math.exp(PLANT.kap * th);
-  const peng = (m, N) => 2.158 * m + 0.01209 * N - 66.38 + dpe;
-  const boost = (x, c) => c.ramp ? off + PLANT.lo + dlo + (Math.max(PLANT.hi, PLANT.lo + dlo) - PLANT.lo - dlo) * Math.min(1, Math.max(0, (x - PLANT.r0) / (PLANT.r1 - PLANT.r0))) : 48.3 + off;
-  s.reset = (c) => { s.N = c.tgt - 30; s.m = boost(s.N, c); s.th = 0; if (PR) { let a = 150, b = 330; for (let i = 0; i < 40; i++) { const mid = (a + b) / 2; if (load(mid, s.N) < peng(s.m, s.N)) a = mid; else b = mid; } s.th = (a + b) / 2 + 2; } s.the = s.th; s.v = 0; s.st = 0; s.rule = 5; s.hist = Array(6).fill(s.N); s.t = 0; s.rf = 0; s.rp = 0; s.ub = Array(Math.round(PLANT.dead / DT)).fill(0); s.nb = Array(Math.round(PLANT.rdel / DT)).fill(s.N); };
+  // Version 3: env and lever can change during a run (s.env, s.lever), for the scenarios.
+  const PR = PLANT.prop || null, off = PLANT.off || 0;
+  s.env = PLANT.env ? { h: PLANT.env.h, T: PLANT.env.T, tas: PLANT.env.tas } : null;
+  const sig = () => s.env ? Math.pow(1 - 6.8756e-6 * s.env.h * 1000, 5.2559) * 288.15 / (s.env.T + 273.15) : 1;
+  const dlo = () => s.env ? 0.208 * s.env.h + 0.100 * (s.env.T - 15) : 0, dpe = () => s.env ? -0.12332 * (s.env.T - 15) - 0.07334 * s.env.h : 0;
+  // Below takeoff speed (advance ratio under 0.80) the measured surface is not valid: hold it at 0.80 and add an assumed term rising to the static anchor (cStat).
+  const lnCp = (th, N) => { const jr = (s.env ? s.env.tas : 87) / N * 57, j = Math.max(0.80, jr) - 1, t = th - PR.th0, b = PR.b; return b[0] + b[1] * t + b[2] * j + b[3] * t * j + b[4] * j * j + b[5] * t * t + (jr < 0.80 ? (PLANT.cStat || 0) * (0.80 - jr) / 0.80 : 0); };
+  const load = (th, N) => PR ? sig() * Math.pow(N / 5700, 3) * Math.exp(lnCp(th, N)) : PLANT.P0 * Math.pow(N / 5700, PLANT.n) * Math.exp(PLANT.kap * th);
+  const peng = (m, N) => Math.max(3, 2.158 * m + 0.01209 * N - 66.38 + dpe());
+  const full = (x, c) => { const d = dlo(); return c.ramp ? PLANT.lo + d + (Math.max(PLANT.hi, PLANT.lo + d) - PLANT.lo - d) * Math.min(1, Math.max(0, (x - PLANT.r0) / (PLANT.r1 - PLANT.r0))) : 48.3; };
+  const boost = (x, c) => s.lever == null ? full(x, c) + off : leverMap(full(x, c), s.lever);
+  const trim = (N, m) => { let a = 150, b = 330; for (let i = 0; i < 40; i++) { const mid = (a + b) / 2; if (load(mid, N) < peng(m, N)) a = mid; else b = mid; } return (a + b) / 2; };
+  const settle = (c) => { s.thb = s.th; s.the = s.th; s.v = 0; s.st = 0; s.rule = 5; s.hist = Array(6).fill(s.N); s.h8 = Array(9).fill(s.N); s.r8 = 0; s.t = 0; s.rf = 0; s.rp = 0; s.ub = Array(Math.round(PLANT.dead / DT)).fill(0); s.nb = Array(Math.round(PLANT.rdel / DT)).fill(s.N); };
+  s.reset = (c) => { s.N = c.tgt - 30; s.m = boost(s.N, c); s.th = 0; if (PR) s.th = trim(s.N, s.m) + 2; settle(c); };
+  // Scenario start: steady at RPM N with the blade wherever it balances, or on the fine stop with RPM wherever that balances (N null).
+  s.place = (c, N) => {
+    if (N != null) { s.N = N; s.m = boost(N, c); s.th = PR ? trim(N, s.m) : 0; }
+    else { s.th = PLANT.thFine; let n = 2000; while (n < 7000 && peng(boost(n, c), n) > load(s.th, n)) n += 2; s.N = n; s.m = boost(n, c); }
+    if (PLANT.thFine != null && s.th < PLANT.thFine) s.th = PLANT.thFine;
+    settle(c);
+  };
   s.boost = boost;
   s.step = (c) => {
     s.m += DT / PLANT.taub * (boost(s.N, c) - s.m);
     s.pe = peng(s.m, s.N);
-    s.the += DT / PLANT.tauth * (s.th - s.the);
+    { const h = (PLANT.play || 0) / 2; if (s.thb == null) s.thb = s.th; if (s.th - s.thb > h) s.thb = s.th - h; else if (s.thb - s.th > h) s.thb = s.th + h; }
+    s.the += DT / PLANT.tauth * (s.thb - s.the);
     s.pp = load(s.the, s.N);
     s.N += DT * (618900 / PLANT.J) * (s.pe - s.pp) / s.N;
-    s.nb.push(s.N); const meas = s.nb.shift() + gauss() * PLANT.noise; s.hist.push(meas); s.hist.shift();
-    const rate = s.hist[5] - s.hist[0]; s.rate = rate * 10;
+    s.nb.push(s.N); const meas = s.nb.shift() + gauss() * PLANT.noise; s.meas = meas; s.hist.push(meas); s.hist.shift();
+    const rate = s.hist[5] - s.hist[0]; s.rate = rate * 10; s.h8.push(meas); s.h8.shift(); s.r8 += 0.333 * ((s.h8[8] - s.h8[0]) * 6.25 - s.r8);
     const err = meas - c.tgt; let fast = false; const k = c.look * 10; let u;
     const w = c.smooth > 0 ? Math.min(1, DT / c.smooth) : 1;
     s.rp = w >= 1 ? rate : s.rp + w * (rate - s.rp);
     s.rf += Math.min(0.4, w) * (rate * 10 - s.rf);
-    if (c.ovsOn && meas + k * rate >= c.ovs) { s.st = 2; fast = true; s.rule = 1; }
+    if (c.ovsOn && meas + k * rate >= c.ovs && meas >= c.ovs - (c.la || 1e9)) { s.st = 2; fast = true; s.rule = 1; }
+    else if (c.trim) {
+      // Firmware 10.189, decoded from the 6 Dec 2026 log: drive level = PIGN/100 * e/(1+|e|/223) + PIDG/1000 * rate; hold below 2; pitch speed 0.43 units/s per level.
+      let q = c.pign / 100 * err / (1 + Math.abs(err) / 223) + c.pidg / 1000 * s.r8; if (Math.abs(q) < 2) q = 0; q = Math.max(-100, Math.min(100, q));
+      s.st = q > 0 ? 2 : (q < 0 ? 1 : 0); s.rule = 8; u = 0.43 * q;
+    }
     else if (c.pd) {
       let q = c.Kp * err + c.Kd * s.rf; if (Math.abs(q) < 0.5) q = 0; q = Math.max(-13, Math.min(28, q));
       s.st = q > 0 ? 2 : (q < 0 ? 1 : 0); s.rule = 7; u = q;
@@ -403,8 +336,9 @@ function makeSim(seed, plant) {
       else if (e >= c.upOn || (s.st === 2 && e > c.upOff)) { s.st = 2; s.rule = 4; }
       else { s.st = 0; s.rule = 5; }
     }
-    if (s.rule !== 7) { const spd = (3 + 0.04 * Math.abs(err)) * c.spd; u = s.st === 2 ? (fast ? c.vfast : spd) : (s.st === 1 ? -spd : 0); }
+    if (s.rule !== 7 && s.rule !== 8) { const spd = Math.min(24, (3 + 0.04 * Math.abs(err)) * c.spd * (PLANT.spdK || 1)); u = s.st === 2 ? (fast ? c.vfast : spd) : (s.st === 1 ? -spd : 0); }
     s.ub.push(u); const ud = s.ub.shift(); s.v += DT / (PLANT.tauM || c.tau) * (ud - s.v); s.th += s.v * DT; s.t += DT;
+    if (PLANT.thFine != null && s.th < PLANT.thFine) { s.th = PLANT.thFine; if (s.v < 0) s.v = 0; }
   };
   return s;
 }
@@ -427,99 +361,148 @@ function motorStats(st) {
   for (let i = 0; i < n; i++) { const d = dir(st[i]); if (d !== 0) { run++; if (i > 0 && dir(st[i - 1]) !== d) starts++; if (last !== 0 && last !== d) rev++; last = d; } }
   const min = n * DT / 60; return { starts: starts / min, rev: rev / min, run: run / n };
 }
-if (typeof module !== 'undefined') module.exports = { DT, PLANTS, PRESETS, makeSim, cycleStats, motorStats };
-
+// Scenarios (engine model 3). Each returns the conditions at time t (s) after the start; ramps are linear.
+const ramp = (t, t0, t1, a, b) => t <= t0 ? a : (t >= t1 ? b : a + (b - a) * (t - t0) / (t1 - t0));
+const SCN = [
+  { n: 'Takeoff roll: brakes released at full throttle', dur: 40, env: { h: 0.4, T: 5.6, tas: 0 }, start: { tgt: 5700, lever: 100, N: null },
+    at: (t) => ({ tgt: 5700, lever: 100, tas: ramp(t, 3, 25, 0, 87) }), note: 'Static start on the fine stop, then 0 to 87 KTAS in 22 s.' },
+  { n: 'Go-around: throttle to full in 1 s from 4500 rpm', dur: 25, env: { h: 0.4, T: 5.6, tas: 65 }, start: { tgt: 5700, lever: null, N: 4500 },
+    at: (t, s0) => ({ tgt: 5700, lever: ramp(t, 2, 3, s0.lever, 100), tas: ramp(t, 3, 15, 65, 85) }), note: 'Takeoff mode selected, blades on the fine stop, lever to 100% in 1 s. Engine below 96% lever is assumed, not measured.' },
+  { n: 'Cruise to Takeoff with throttle 95 to 100%', dur: 25, env: { h: 5.85, T: -3.4, tas: 127 }, start: { tgt: 5000, lever: 95, N: 5050 },
+    at: (t) => ({ tgt: t < 2 ? 5000 : 5700, lever: ramp(t, 2, 3, 95, 100), tas: 127 }), note: 'As flown on 20 Nov 2026 at 5,800 ft: mode switch and lever together.' },
+  { n: 'Takeoff to Climb at full throttle', dur: 25, env: { h: 3.46, T: 1.5, tas: 95 }, start: { tgt: 5700, lever: 100, N: 5680 },
+    at: (t) => ({ tgt: t < 6 ? 5700 : 5400, lever: 100, tas: 95 }), note: 'Climb selected after 6 s, throttle untouched.' },
+  { n: 'Throttle 100 to 96 to 100% in Takeoff mode', dur: 36, env: { h: 5.85, T: -3.4, tas: 144 }, start: { tgt: 5700, lever: 100, N: 5680 },
+    at: (t) => ({ tgt: 5700, lever: t < 8 ? 100 : (t < 22 ? ramp(t, 8, 9, 100, 96) : ramp(t, 22, 23, 96, 100)), tas: 144 }), note: 'Lever steps at 5,800 ft, 144 KTAS.' }
+];
+// Start a scenario: returns the lever found for the start condition (for scenarios that start at a given RPM on the fine stop).
+function scnStart(sim, sc, c) {
+  sim.env = { h: sc.env.h, T: sc.env.T, tas: sc.env.tas }; c.tgt = sc.start.tgt;
+  if (sc.start.lever == null) { let a = 5, b = 96; for (let i = 0; i < 30; i++) { sim.lever = (a + b) / 2; sim.place(c, null); if (sim.N < sc.start.N) a = sim.lever; else b = sim.lever; } sim.place(c, null); }
+  else { sim.lever = sc.start.lever; sim.place(c, sc.start.N); }
+  return { lever: sim.lever };
+}
+function scnApply(sim, sc, c, t, s0) { const q = sc.at(t, s0); c.tgt = q.tgt; sim.lever = q.lever; sim.env.tas = q.tas; }
 (function(){
 const $=id=>document.getElementById(id);
-const WIN=1000, LOG={old:{peak:5824,trough:5606,swing:218,mean:5697,period:3.74,over:.12,map:'43.1 to 50.1',starts:31,run:.51},cur:{peak:5734,trough:5540,swing:194,mean:5627,period:2.80,over:0,map:'43.7 to 49.5',starts:144,run:.76}};
-const COND=[
- {n:'Takeoff, near sea level, 87 KTAS',h:0.4,T:5.6,tas:87,off:0,log:{swing:191,period:2.64,mean:5628,over:0,map:'42.8 to 47.6',starts:162,run:.74}},
- {n:'3,000 ft climb, 95 KTAS',h:3.46,T:1.5,tas:95,off:0,log:{swing:182,period:2.53,mean:5623,over:0,map:'43.3 to 47.7',starts:193,run:.78}},
- {n:'6,000 ft climb, 110 KTAS',h:6.33,T:-2.8,tas:110,off:0,log:{swing:150,period:2.44,mean:5634,over:0,map:'43.6 to 47.5',starts:150,run:.75}},
- {n:'9,000 ft climb, 103 KTAS',h:9.15,T:-5.4,tas:103,off:0,log:{swing:128,period:2.19,mean:5648,over:0,map:'43.9 to 47.9',starts:114,run:.67}},
- {n:'12,000 ft climb, 110 KTAS',h:11.85,T:-9.3,tas:110,off:0,log:{swing:126,period:2.07,mean:5652,over:0,map:'45.5 to 48.1',starts:133,run:.66}},
- {n:'5,800 ft level, 144 KTAS, throttle 100%',h:5.85,T:-3.4,tas:144,off:0,log:{swing:121,period:2.08,mean:5657,over:0,map:'44.2 to 47.3',starts:122,run:.64}},
- {n:'5,800 ft level, 147 KTAS, throttle 96%',h:5.83,T:-2.9,tas:147,off:-7.8,log:{swing:117,period:2.09,mean:5658,over:0,map:'35.8 to 39.2',starts:83,run:.59}}];
-let cond=0;
-function plant(){return model==='m3'?{...PLANTS.m3,env:COND[cond],off:COND[cond].off}:PLANTS[model];}
-let c={...PRESETS.cur}, preset='cur', basis='cur', mode='TO', toRpm=5700, dbPar=60, model='m1', sim=makeSim(7,PLANTS.m1), running=true, last=0, acc=0;
+const ENV0={h:0.4,T:5.6,tas:87};
+const GOV={
+ trim:{n:'Firmware 10.189 as flown (6 Dec 2026)',p:()=>({...PRESETS.trim})},
+ cur:{n:'Firmware 10.170 as flown',p:()=>({...PRESETS.cur})},
+ old:{n:'Firmware 10.139 as flown',p:()=>({...PRESETS.old})}
+};
+const SHORT={trim:'10.189',cur:'10.170',old:'10.139'};
+const SIT=[['to','Steady takeoff, full throttle'],['cl','Steady climb, 5400 rpm']].concat(SCN.map((s,i)=>['s'+i,s.n]));
+const LOG={trim:{swing:58,period:1.8,mean:5703,peak:5750,over:0,starts:88,run:.90},cur:{swing:191,period:2.64,mean:5628,peak:5745,over:0,starts:162,run:.74},old:{swing:218,period:3.74,mean:5697,peak:5824,over:.12,starts:31,run:.51}};
+const EVLOG={s2:{cur:'Logged 20 Nov 2026: peak 5851 rpm, 0.46 s above 5800.',trim:'Logged 6 Dec 2026 (lever 96 to 100% over 6 s): first peak 5745, none above 5800.'},s0:{cur:'Logged 20 Nov 2026: 5390 to 5450 rpm static on the fine stop.',trim:'Not flown in Takeoff mode on 10.189.'}};
 const META={old:{scale:58/60,hUp:5,hDn:12},cur:{scale:46/60,hUp:2,hDn:2}};
-const B={rpm:[],map:[],th:[],st:[]};
-const RULES=[
- [1,'RPM on course to reach the overspeed limit','Coarsen fast',3],
- [2,'RPM inside the zone below the limit, and not falling','Coarsen fast',3],
- [3,'RPM below target minus deadband','Fine',1],
- [4,'RPM above target plus deadband','Coarsen',2],
- [5,'Otherwise','Hold',0],
- [7,'Proportional drive: pitch rate = Kp × error + Kd × rate of change','Variable',0]];
-function buildRules(){ $('rules').innerHTML=RULES.map(r=>'<li id="ru'+r[0]+'" data-s="'+r[3]+'"><span class="n">'+(r[0]===7?'P':r[0])+'</span><span>'+r[1]+'</span><span class="a">'+r[2]+'</span></li>').join(''); }
-function push(){ B.rpm.push(sim.N);B.map.push(sim.m);B.th.push(sim.th);B.st.push(sim.st===2&&sim.rule<=2?3:sim.st); if(B.rpm.length>WIN){B.rpm.shift();B.map.shift();B.th.shift();B.st.shift();} }
-function restart(){ sim=makeSim(7,plant()); sim.reset(c); B.rpm=[];B.map=[];B.th=[];B.st=[]; for(let i=0;i<1500;i++){sim.step(c); if(i>=500)push();} }
+const RULES=[[1,'RPM on course to reach the overspeed limit','Coarsen fast',3],[2,'RPM inside the zone below the limit, and not falling','Coarsen fast',3],[3,'RPM below target minus deadband','Fine',1],[4,'RPM above target plus deadband','Coarsen',2],[5,'Otherwise','Hold',0],[7,'Proposed change 3: speed = Kp × error + Kd × rate','Variable',0],[8,'10.189: speed from RPM error (PIGN) and rate of change (PIDG)','Variable',0]];
+let mode='fw',cmpT=0,gov='trim',sit='to',c=GOV.trim.p(),modified=false,model='m4',toRpm=5700,dbPar=60,seed=7,running=true,last=0,acc=0,frame=0;
+let sim,ref,refc,WIN=1000,ev=null,evRef=null;
+const B={rpm:[],ref:[],rst:[],map:[],th:[],st:[],tgt:[]};
+const scnIdx=()=>sit[0]==='s'?+sit.slice(1):null;
+const hasProp=()=>!!PLANTS[model].prop;
+const plant=(env)=>hasProp()?{...PLANTS[model],env,off:0}:PLANTS[model];
+const needRef=()=>mode==='wi'||modified||gov!=='cur';
+const refP=()=>mode==='wi'?GOV[gov].p():{...PRESETS.cur};
+const refName=()=>mode==='wi'?SHORT[gov]+' as flown':'10.170';
+function clearB(){for(const k in B)B[k]=[];}
+function push(){B.rpm.push(sim.N);B.map.push(sim.m);B.th.push(sim.th);B.tgt.push(c.tgt);B.st.push(sim.st===2&&sim.rule<=2?3:sim.st);if(ref){B.ref.push(ref.N);B.rst.push(ref.st);}if(B.rpm.length>WIN){for(const k in B)if(B[k].length)B[k].shift();}}
+function runEvent(i,c0,sd,keep){const sc=SCN[i],cc={...c0},P=PLANTS[model].prop?PLANTS[model]:PLANTS.m4,m=makeSim(sd,{...P,env:sc.env,off:0}),T=v=>v===5700?toRpm:v;
+ const s0=scnStart(m,{...sc,start:{...sc.start,tgt:T(sc.start.tgt)}},cc),o={rpm:[],st:[],peak:0,over:0,starts:0,stop:0,run:0};let prev=0;
+ for(let k=0;k<sc.dur*50;k++){scnApply(m,sc,cc,k*DT,s0);cc.tgt=T(cc.tgt);m.step(cc);o.rpm.push(m.N);o.st.push(m.st);if(keep){B.rpm.push(m.N);B.map.push(m.m);B.th.push(m.th);B.tgt.push(cc.tgt);B.st.push(m.st===2&&m.rule<=2?3:m.st);}
+  if(m.N>o.peak)o.peak=m.N;if(m.N>5800)o.over+=DT;const d=m.st===0?0:(m.st===1?-1:1);if(d!==0){o.run++;if(d!==prev)o.starts++;}prev=d;if(m.th<=193.01)o.stop+=DT;}
+ let a=1e9,b=-1e9;for(const v of o.rpm.slice(-400)){if(v<a)a=v;if(v>b)b=v;}o.end=b-a;o.run/=o.rpm.length;o.sim=m;o.c=cc;return o;}
+function restart(){const i=scnIdx();clearB();ev=evRef=null;ref=null;
+ if(i==null){WIN=1000;c.tgt=sit==='cl'?5400:toRpm;sim=makeSim(seed,plant(ENV0));sim.reset(c);if(needRef()){refc={...refP(),tgt:c.tgt};ref=makeSim(seed,plant(ENV0));ref.reset(refc);}for(let k=0;k<1500;k++){sim.step(c);if(ref)ref.step(refc);if(k>=500)push();}}
+ else{ev=runEvent(i,c,seed,true);sim=ev.sim;c.tgt=ev.c.tgt;WIN=B.rpm.length;if(needRef()){evRef=runEvent(i,refP(),seed,false);B.ref=evRef.rpm;}}}
+function osc(r){const n=r.length;let mu=0,mx=-1e9,mn=1e9,over=0;for(const v of r){mu+=v;if(v>mx)mx=v;if(v<mn)mn=v;if(v>5800)over++;}mu/=n;const sm=[];let a=0;for(let i=0;i<n;i++){a+=r[i];if(i>=15)a-=r[i-15];sm.push(a/Math.min(i+1,15));}
+ const up=[];for(let i=1;i<n;i++)if(sm[i-1]<mu&&sm[i]>=mu&&(!up.length||i-up[up.length-1]>30))up.push(i);let pk=0,tr=0,k=0;for(let j=1;j<up.length;j++){let A=-1e9,Bm=1e9;for(let i=up[j-1];i<up[j];i++){if(sm[i]>A)A=sm[i];if(sm[i]<Bm)Bm=sm[i];}pk+=A;tr+=Bm;k++;}
+ return {mean:mu,max:mx,min:mn,over:over/n,swing:k?(pk-tr)/k:mx-mn,period:k?(up[up.length-1]-up[0])/k*DT:NaN};}
 function css(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim();}
 function prep(cv){const r=window.devicePixelRatio||1,w=cv.clientWidth,h=+cv.dataset.h;if(cv.width!==Math.round(w*r)||cv.height!==Math.round(h*r)){cv.width=Math.round(w*r);cv.height=Math.round(h*r);cv.style.height=h+'px';}const x=cv.getContext('2d');x.setTransform(r,0,0,r,0,0);x.clearRect(0,0,w,h);x.font='11px '+css('--mono');return [x,w,h];}
-function trace(x,arr,X,Y,col,lw){x.strokeStyle=col;x.lineWidth=lw||1.6;x.beginPath();for(let i=0;i<arr.length;i+=2){const px=X(i),py=Y(arr[i]);i?x.lineTo(px,py):x.moveTo(px,py);}x.stroke();}
-function axis(x,w,h,Y,ticks,L,fmt){x.fillStyle=css('--ink2');x.strokeStyle=css('--line');x.lineWidth=1;ticks.forEach(t=>{const y=Y(t);x.beginPath();x.moveTo(L,y);x.lineTo(w,y);x.stroke();x.fillText(fmt?fmt(t):t,2,y+4);});}
-function drawRpm(){const [x,w,h]=prep($('cRpm')),L=38;let dmin=1e9;for(const v of B.rpm)if(v<dmin)dmin=v;const lo=Math.floor(Math.min(5350,c.tgt-150,dmin-40)/50)*50,hi=5900,Y=v=>h-6-(v-lo)/(hi-lo)*(h-12),X=i=>L+(i+WIN-B.rpm.length)/WIN*(w-L);
+function trace(x,arr,X,Y,col,lw){x.strokeStyle=col;x.lineWidth=lw||1.6;x.beginPath();for(let i=0;i<arr.length;i+=2){const px=X(i,arr.length),py=Y(arr[i]);i?x.lineTo(px,py):x.moveTo(px,py);}x.stroke();}
+function axis(x,w,h,Y,ticks,L){x.fillStyle=css('--ink2');x.strokeStyle=css('--line');x.lineWidth=1;ticks.forEach(t=>{const y=Y(t);x.beginPath();x.moveTo(L,y);x.lineTo(w,y);x.stroke();x.fillText(t,2,y+4);});}
+const XF=(L,w)=>(i,n)=>L+(i+WIN-n)/WIN*(w-L);
+function drawRpm(){const [x,w,h]=prep($('cRpm')),L=38,X=XF(L,w);let dmin=1e9,dmax=0;for(const v of B.rpm){if(v<dmin)dmin=v;if(v>dmax)dmax=v;}for(const v of B.ref){if(v<dmin)dmin=v;if(v>dmax)dmax=v;}
+ const lo=Math.floor(Math.min(5350,c.tgt-150,dmin-40)/50)*50,hi=Math.max(5900,Math.ceil((dmax+30)/50)*50),bot=ev?16:6,Y=v=>h-bot-(v-lo)/(hi-lo)*(h-bot-6);
  if(c.ramp){x.fillStyle=css('--ramp');x.fillRect(L,Y(sim.P.r1),w-L,Y(Math.max(lo,sim.P.r0))-Y(sim.P.r1));}
- x.fillStyle=css('--accent-soft');x.globalAlpha=.75;x.fillRect(L,Y(c.tgt+c.upOn),w-L,Y(c.tgt-c.dnOn)-Y(c.tgt+c.upOn));x.globalAlpha=1;
- const tk=[];for(let t=Math.ceil(lo/100)*100;t<=hi;t+=100)tk.push(t);axis(x,w,h,Y,tk,L);
- x.strokeStyle=css('--accent');x.setLineDash([5,4]);x.beginPath();x.moveTo(L,Y(c.tgt));x.lineTo(w,Y(c.tgt));x.stroke();x.setLineDash([]);
- x.fillStyle=css('--accent');x.fillText((mode==='TO'?'Takeoff':'Climb')+' target '+c.tgt,L+6,Y(c.tgt)-4);
- if(c.ovsOn){x.strokeStyle=css('--fast');x.lineWidth=1.5;x.beginPath();x.moveTo(L,Y(c.ovs));x.lineTo(w,Y(c.ovs));x.stroke();if(c.rule2&&!c.pd){x.setLineDash([2,4]);x.beginPath();x.moveTo(L,Y(c.ovs-c.margin));x.lineTo(w,Y(c.ovs-c.margin));x.stroke();x.setLineDash([]);}x.fillStyle=css('--fast');x.textAlign='right';x.fillText('overspeed limit '+c.ovs,w-4,Y(c.ovs)-4);if(c.margin>12&&c.rule2&&!c.pd)x.fillText('fast-coarsen zone from '+(c.ovs-c.margin),w-4,Y(c.ovs-c.margin)+12);x.textAlign='left';}
- trace(x,B.rpm,X,Y,css('--ink'),1.8);}
-function drawDrive(){const [x,w,h]=prep($('cDrive')),L=38,cols=[null,css('--fine'),css('--coarse'),css('--fast')];const n=B.st.length,bw=(w-L)/WIN;for(let i=0;i<n;i++){const s=B.st[i];if(s){x.fillStyle=cols[s];x.fillRect(L+(i+WIN-n)*bw,2,bw+.6,h-4);}}x.strokeStyle=css('--line');x.strokeRect(L+.5,1.5,w-L-1,h-3);}
-function drawSmall(id,arr,lo,hi,ticks,fmt){const [x,w,h]=prep($(id)),L=38,Y=v=>h-6-(v-lo)/(hi-lo)*(h-12),X=i=>L+(i+WIN-arr.length)/WIN*(w-L);axis(x,w,h,Y,ticks,L,fmt);trace(x,arr,X,Y,css('--ink'),1.6);}
-function drawBoost(){const [x,w,h]=prep($('cBoost')),L=30,Bm=18,lo=5300,hi=5900,X=v=>L+(v-lo)/(hi-lo)*(w-L-22),mo=Math.round(sim.P.off||0),Y=v=>h-Bm-(v-42-mo)/(51-42)*(h-Bm-8);
- x.strokeStyle=css('--line');x.fillStyle=css('--ink2');[43,45,47,49,51].map(v=>v+mo).forEach(t=>{x.beginPath();x.moveTo(L,Y(t));x.lineTo(w-22,Y(t));x.stroke();x.fillText(t,6,Y(t)+4);});
- [5300,5400,5500,5600,5700,5800,5900].forEach(t=>{x.textAlign='center';x.fillText(t,X(t),h-4);});x.textAlign='left';
+ if(!ev&&!c.trim&&!c.pd){x.fillStyle=css('--accent-soft');x.globalAlpha=.75;x.fillRect(L,Y(c.tgt+c.upOn),w-L,Y(c.tgt-c.dnOn)-Y(c.tgt+c.upOn));x.globalAlpha=1;}
+ const stp=hi-lo>1200?200:100,tk=[];for(let t=Math.ceil(lo/stp)*stp;t<=hi;t+=stp)tk.push(t);axis(x,w,h,Y,tk,L);
+ if(ev){x.fillStyle=css('--ink2');x.textAlign='center';for(let s=5;s<WIN*DT;s+=5)x.fillText(s+' s',L+s/(WIN*DT)*(w-L),h-2);x.textAlign='left';}
+ x.setLineDash([5,4]);trace(x,B.tgt,X,Y,css('--accent'),1.2);x.setLineDash([]);x.fillStyle=css('--accent');x.fillText('target '+c.tgt,L+6,Y(c.tgt)-4);
+ if(c.ovsOn||c.trim){x.strokeStyle=css('--fast');x.lineWidth=1.5;x.beginPath();x.moveTo(L,Y(c.ovs));x.lineTo(w,Y(c.ovs));x.stroke();x.fillStyle=css('--fast');x.textAlign='right';x.fillText('overspeed limit '+c.ovs,w-4,Y(c.ovs)-4);if(c.rule2&&!c.pd&&!c.trim&&c.margin>12){x.setLineDash([2,4]);x.beginPath();x.moveTo(L,Y(c.ovs-c.margin));x.lineTo(w,Y(c.ovs-c.margin));x.stroke();x.setLineDash([]);x.fillText('fast-coarsen zone from '+(c.ovs-c.margin),w-4,Y(c.ovs-c.margin)+12);}x.textAlign='left';}
+ if(B.ref.length)trace(x,B.ref,X,Y,css('--hold'),1.4);trace(x,B.rpm,X,Y,css('--ink'),1.8);}
+function drawDrive(){const [x,w,h]=prep($('cDrive')),L=38,cols=[null,css('--fine'),css('--coarse'),css('--fast')],n=B.st.length,bw=(w-L)/WIN;for(let i=0;i<n;i++){const s=B.st[i];if(s){x.fillStyle=cols[s];x.fillRect(L+(i+WIN-n)*bw,2,bw+.6,h-4);}}x.strokeStyle=css('--line');x.strokeRect(L+.5,1.5,w-L-1,h-3);}
+function drawSmall(id,arr,lo,hi,ticks){const [x,w,h]=prep($(id)),L=38,Y=v=>h-6-(v-lo)/(hi-lo)*(h-12);axis(x,w,h,Y,ticks,L);trace(x,arr,XF(L,w),Y,css('--ink'),1.6);}
+function auto(id,arr,minHalf){let a=1e9,b=-1e9;for(const v of arr){if(v<a)a=v;if(v>b)b=v;}const m=(a+b)/2,hs=Math.max(minHalf,(b-a)/2*1.15+1);drawSmall(id,arr,m-hs,m+hs,[Math.round(m-hs/2),Math.round(m),Math.round(m+hs/2)]);}
+function drawBoost(){const [x,w,h]=prep($('cBoost')),L=30,Bm=18,lo=5300,hi=5900,X=v=>L+(v-lo)/(hi-lo)*(w-L-22),Y=v=>h-Bm-(Math.max(42,Math.min(51,v))-42)/9*(h-Bm-8);
+ x.strokeStyle=css('--line');x.fillStyle=css('--ink2');[43,45,47,49,51].forEach(t=>{x.beginPath();x.moveTo(L,Y(t));x.lineTo(w-22,Y(t));x.stroke();x.fillText(t,6,Y(t)+4);});
+ [5300,5500,5700,5900].forEach(t=>{x.textAlign='center';x.fillText(t,X(t),h-4);});x.textAlign='left';
  if(c.ramp){x.fillStyle=css('--ramp');x.fillRect(X(sim.P.r0),8,X(sim.P.r1)-X(sim.P.r0),h-Bm-8);}
  x.strokeStyle=css('--accent');x.setLineDash([5,4]);x.beginPath();x.moveTo(X(c.tgt),8);x.lineTo(X(c.tgt),h-Bm);x.stroke();x.setLineDash([]);
- if(c.ovsOn){x.strokeStyle=css('--fast');x.beginPath();x.moveTo(X(c.ovs),8);x.lineTo(X(c.ovs),h-Bm);x.stroke();}
+ x.strokeStyle=css('--fast');x.beginPath();x.moveTo(X(c.ovs),8);x.lineTo(X(c.ovs),h-Bm);x.stroke();
  x.strokeStyle=css('--ink2');x.lineWidth=2;x.beginPath();for(let v=lo;v<=hi;v+=5){const y=Y(sim.boost(v,c));v===lo?x.moveTo(X(v),y):x.lineTo(X(v),y);}x.stroke();
- const n=B.rpm.length;x.strokeStyle=css('--accent');x.lineWidth=1;x.globalAlpha=.5;x.beginPath();for(let i=Math.max(0,n-200);i<n;i+=2){const px=X(Math.max(lo,Math.min(hi,B.rpm[i]))),py=Y(B.map[i]);i===Math.max(0,n-200)?x.moveTo(px,py):x.lineTo(px,py);}x.stroke();x.globalAlpha=1;
+ const n=B.rpm.length,i0=Math.max(0,n-200);x.strokeStyle=css('--accent');x.lineWidth=1;x.globalAlpha=.5;x.beginPath();for(let i=i0;i<n;i+=2){const px=X(Math.max(lo,Math.min(hi,B.rpm[i]))),py=Y(B.map[i]);i===i0?x.moveTo(px,py):x.lineTo(px,py);}x.stroke();x.globalAlpha=1;
  x.fillStyle=css('--accent');x.beginPath();x.arc(X(Math.max(lo,Math.min(hi,sim.N))),Y(sim.m),5.5,0,7);x.fill();x.strokeStyle=css('--panel');x.lineWidth=2;x.stroke();}
-function f0(v){return Math.round(v).toLocaleString('en-US').replace(/,/g,'');}
-function mapRange(){let a=1e9,b=-1e9;for(const v of B.map){if(v<a)a=v;if(v>b)b=v;}return a.toFixed(1)+' to '+b.toFixed(1);}
-function stats(){const q=cycleStats(B.rpm.slice(-600),B.st.slice(-600));if(!q)return;const L=(preset==='custom'||mode!=='TO')?null:(model==='m3'&&preset==='cur'?COND[cond].log:LOG[preset]);
- const hunting=q.hunting&&q.swing>=60;if(!hunting){let a=1e9,b=-1e9;for(const v of B.rpm.slice(-200)){if(v<a)a=v;if(v>b)b=v;}q.swing=b-a;}$('verdict').textContent=hunting?'Hunting':'Steady';$('verdict').className='verdict '+(hunting?'h':'s');
- $('tSwing').textContent=f0(q.swing)+' rpm';$('tPer').textContent=hunting?q.period.toFixed(1)+' s':'none';$('tMean').textContent=f0(q.mean);$('tOver').textContent=Math.round(q.over*100)+'%';$('tMap').textContent=mapRange();{const ms=motorStats(B.st);$('tStarts').textContent=f0(ms.starts);$('tRun').textContent=Math.round(ms.run*100)+'%';$('rStarts').textContent=L?'Logged: '+L.starts:'Reversals: '+f0(ms.rev)+' /min';$('rRun').textContent=L?'Logged: '+Math.round(L.run*100)+'%':'of the last '+Math.round(B.st.length*DT)+' s';}
- $('rV').textContent=L?'Logged: hunting':(preset!=='custom'&&mode==='CL'?'Logged: steady':'');$('rSwing').textContent=L?'Logged: '+L.swing:'';$('rPer').textContent=L?'Logged: '+L.period.toFixed(1)+' s':'';$('rMean').textContent=L?'Logged: '+L.mean:(Math.round(q.mean-c.tgt)>=0?'+':'')+Math.round(q.mean-c.tgt)+' vs target';$('rOver').textContent=L?'Logged: '+Math.round(L.over*100)+'%':'';$('rMap').textContent=L?'Logged: '+L.map:'';}
+const f0=v=>String(Math.round(v)),pc=v=>Math.round(v*100)+'%';
+function verdict(sw){return sw>=100?['Hunting','h']:(sw>=30?['Small oscillation','m']:['Steady','s']);}
+function stats(){if(ev){const R=evRef,b=(v)=>R?refName()+': '+v:'';const vd=verdict(ev.end);$('verdict').textContent=ev.peak>5800?'Above 5800':(vd[0]==='Steady'?'Settles':vd[0]+' after');$('verdict').className='verdict '+(ev.peak>5800?'h':vd[1]);$('rV').textContent='';
+  $('lSwing').textContent='RPM range, last 8 s';$('tSwing').textContent=f0(ev.end)+' rpm';$('rSwing').textContent=b(R&&f0(R.end));$('tPer').textContent='–';$('rPer').textContent='';$('tPeak').textContent=f0(ev.peak);$('rPeak').textContent=b(R&&f0(R.peak));
+  $('lOver').textContent='Time above 5800';$('tOver').textContent=ev.over.toFixed(1)+' s';$('rOver').textContent=b(R&&R.over.toFixed(1)+' s');$('tMean').textContent='–';$('rMean').textContent=ev.stop>0.5?'On the fine stop '+f0(ev.stop)+' s':'';
+  $('lStarts').textContent='Pitch changes in the run';$('tStarts').textContent=ev.starts;$('rStarts').textContent=b(R&&R.starts);$('tRun').textContent=pc(ev.run);$('rRun').textContent=b(R&&pc(R.run));
+  const e=EVLOG[sit];$('sitNote').textContent=SCN[scnIdx()].note+(e&&!modified&&e[gov]?' '+e[gov]:'');return;}
+ if(B.rpm.length<200)return;const q=osc(B.rpm),ms=motorStats(B.st.map(s=>s===3?2:s)),wi=mode==='wi'&&B.ref.length>200,pre=wi?refName()+': ':'Logged: ',vd=verdict(q.swing);let L=(!modified&&sit==='to'&&model==='m4')?LOG[gov]:null;if(wi){const qr=osc(B.ref),mr=motorStats(B.rst);L={swing:Math.round(qr.swing),period:qr.period||0,peak:Math.round(qr.max),over:qr.over,mean:Math.round(qr.mean),starts:Math.round(mr.starts),run:mr.run};}
+ $('verdict').textContent=vd[0];$('verdict').className='verdict '+vd[1];$('rV').textContent=L?pre+verdict(L.swing)[0].toLowerCase():(sit==='cl'&&!modified&&LOG[gov]?'Logged: steady':'');
+ $('lSwing').textContent='RPM swing';$('tSwing').textContent=f0(q.swing)+' rpm';$('rSwing').textContent=L?pre+L.swing:'';$('tPer').textContent=q.swing>=30&&q.period?q.period.toFixed(1)+' s':'none';$('rPer').textContent=L?pre+L.period.toFixed(1)+' s':'';
+ $('tPeak').textContent=f0(q.max);$('rPeak').textContent=L?pre+L.peak:'';$('lOver').textContent='Time above 5800';$('tOver').textContent=pc(q.over);$('rOver').textContent=L?pre+pc(L.over):'';
+ $('tMean').textContent=f0(q.mean);$('rMean').textContent=L?pre+L.mean:(Math.round(q.mean-c.tgt)>=0?'+':'')+Math.round(q.mean-c.tgt)+' vs target';
+ $('lStarts').textContent='Pitch changes per minute';$('tStarts').textContent=f0(ms.starts);$('rStarts').textContent=L?pre+L.starts:'';$('tRun').textContent=pc(ms.run);$('rRun').textContent=L?pre+pc(L.run):'';
+ $('sitNote').textContent=wi?'Small figures under each tile and the grey trace are the firmware you started from, unmodified.':sit==='to'?'Near sea level, 87 KTAS. Logged figures: 10.139 from 46 segments before 11 Nov; 10.170 from the 20 Nov takeoff; 10.189 from the 6 Dec climb at 2,300 to 4,100 ft.':'Climb mode: target below the boost ramp.';}
 function live(){$('bPe').style.width=Math.max(0,Math.min(100,(sim.pe-80)/40*100))+'%';$('bPp').style.width=Math.max(0,Math.min(100,(sim.pp-80)/40*100))+'%';$('nPe').textContent=sim.pe.toFixed(0)+'%';$('nPp').textContent=sim.pp.toFixed(0)+'%';
  $('lN').textContent=f0(sim.N);$('lR').textContent=(sim.rate>=0?'+':'')+f0(sim.rate);$('lM').textContent=sim.m.toFixed(1);$('lV').textContent=(sim.v>=0?'+':'')+sim.v.toFixed(1);
- RULES.forEach(r=>{const el=$('ru'+r[0]),n=r[0];const off=(n<=2&&!c.ovsOn)||(n===2&&(!c.rule2||c.pd))||(n>=3&&n<=5&&c.pd)||(n===7&&!c.pd);el.className=(off?'off ':'')+(sim.rule===n?'on s'+(n===7?sim.st:r[3]):'');});}
-function draw(){drawRpm();drawDrive();{const mo=Math.round(sim.P.off||0);drawSmall('cMap',B.map,42+mo,51+mo,[43,45,47,49,51].map(v=>v+mo));}let a=1e9,b=-1e9;for(const v of B.th){if(v<a)a=v;if(v>b)b=v;}const m=(a+b)/2,hs=Math.max(8,(b-a)/2+2);drawSmall('cPitch',B.th,m-hs,m+hs,[Math.round(m-hs/2),Math.round(m),Math.round(m+hs/2)]);drawBoost();live();}
-let frame=0;
-function loop(t){if(running){acc+=Math.min(100,t-last);let k=0;while(acc>=20&&k<10){sim.step(c);push();acc-=20;k++;}draw();if(++frame%15===0)stats();}last=t;requestAnimationFrame(loop);}
-const IN={tgt:['oTgt',v=>v],ovs:['oOvs',v=>v],margin:['oMargin',v=>v],look:['oLook',v=>(+v).toFixed(2)],vfast:['oVfast',v=>v],spd:['oSpd',v=>(+v).toFixed(2)],pred:['oPred',v=>+v>0?(+v).toFixed(2):'off'],Kp:['oKp',v=>(+v).toFixed(3)],Kd:['oKd',v=>(+v).toFixed(3)],smooth:['oSmooth',v=>+v>0?(+v).toFixed(2)+' s':'off']};
-function show(){$('pm1').setAttribute('aria-pressed',model==='m1');$('pm2').setAttribute('aria-pressed',model==='m2');$('pm3').setAttribute('aria-pressed',model==='m3');$('cond').value=cond;$('rampCap').textContent=PLANTS[model].r0+' to '+PLANTS[model].r1;$('tgt').value=toRpm;$('db').value=dbPar;$('oDb').textContent=dbPar+' ⇒ ±'+c.dnOn+' rpm';$('mTO').setAttribute('aria-pressed',mode==='TO');$('mCL').setAttribute('aria-pressed',mode==='CL');$('ovs').value=c.ovs;$('margin').value=c.margin;$('look').value=c.look;$('vfast').value=c.vfast;$('spd').value=c.spd;$('pred').value=c.pred;$('Kp').value=c.Kp;$('Kd').value=c.Kd;$('smooth').value=c.smooth;$('x4').setAttribute('aria-pressed',c.smooth>0);$('opt4').className='opt'+((c.pd||c.pred>0)?'':' na');$('x1').setAttribute('aria-pressed',!c.rule2);$('x2').setAttribute('aria-pressed',c.pred>0);$('x3').setAttribute('aria-pressed',c.pd);$('x1').parentNode.className=$('x2').parentNode.className='opt'+(c.pd?' na':'');$('pred').disabled=c.pd;$('Kp').disabled=$('Kd').disabled=!c.pd;{const on=[];if(c.pd)on.push('3');else{if(!c.rule2)on.push('1');if(c.pred>0)on.push('2');}if(c.smooth>0&&(c.pd||c.pred>0))on.push('4');$('propState').textContent=on.length?'Active: '+on.join(', '):'None active';}$('ru3').children[1].textContent=(c.pred>0?'Predicted RPM':'RPM')+' below target minus deadband';$('ru4').children[1].textContent=(c.pred>0?'Predicted RPM':'RPM')+' above target plus deadband';$('ovsOn').checked=c.ovsOn;$('ramp').checked=c.ramp;for(const k in IN)$(IN[k][0]).textContent=IN[k][1]($(k).value);
- $('pOld').setAttribute('aria-pressed',basis==='old');$('pCur').setAttribute('aria-pressed',basis==='cur');$('custom').style.display=preset==='custom'?'':'none';['ovs','margin','look','vfast'].forEach(k=>$(k).disabled=!c.ovsOn);}
-function edited(){preset='custom';toRpm=+$('tgt').value;c.tgt=mode==='TO'?toRpm:5400;c.ovs=+$('ovs').value;c.margin=+$('margin').value;c.look=+$('look').value;c.vfast=+$('vfast').value;c.spd=+$('spd').value;c.pred=+$('pred').value;c.Kp=+$('Kp').value;c.Kd=+$('Kd').value;c.smooth=+$('smooth').value;c.ovsOn=$('ovsOn').checked;c.ramp=$('ramp').checked;show();if(!running){draw();stats();}}
-function setPreset(p){preset=p;basis=p;mode='TO';toRpm=5700;dbPar=60;c={...PRESETS[p]};show();restart();draw();stats();}
-function setMode(m){mode=m;c.tgt=m==='TO'?toRpm:5400;show();if(!running){draw();stats();}}
-function setDb(){dbPar=+$('db').value;const m=META[basis],on=Math.max(4,Math.round(dbPar*m.scale));c.upOn=on;c.dnOn=on;c.upOff=Math.max(2,on-m.hUp);c.dnOff=Math.max(2,on-m.hDn);preset='custom';show();if(!running){draw();stats();}}
-function validation(){const run=(p)=>{const acc={peak:0,trough:0,swing:0,mean:0,period:0,over:0,starts:0,run:0};for(let s=1;s<=4;s++){const m=makeSim(s,plant());m.reset(PRESETS[p]);const r=[],st=[];for(let i=0;i<3500;i++){m.step(PRESETS[p]);if(i>=500){r.push(m.N);st.push(m.st);}}const q=cycleStats(r,st);{const ms=motorStats(st);q.starts=ms.starts;q.run=ms.run;}for(const k in acc)acc[k]+=q[k]/4;}return acc;};
- const o=run('old'),n=run('cur'),rows=[['Peak RPM','peak',f0],['Trough RPM','trough',f0],['Swing, rpm','swing',f0],['Average RPM','mean',f0],['Cycle time, s','period',v=>v.toFixed(1)],['Time above 5800','over',v=>Math.round(v*100)+'%'],['Pitch changes per minute','starts',f0],['Pitch motor running','run',v=>Math.round(v*100)+'%']];
- $('val').tBodies[0].innerHTML=rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+(LOG.old[r[1]]==null?'pending':r[2](LOG.old[r[1]]))+'</td><td>'+r[2](o[r[1]])+'</td><td>'+(LOG.cur[r[1]]==null?'pending':r[2](LOG.cur[r[1]]))+'</td><td>'+r[2](n[r[1]])+'</td></tr>').join('');}
-buildRules();
-for(const k in IN)$(k).addEventListener('input',edited);
-$('db').addEventListener('input',setDb);$('mTO').addEventListener('click',()=>setMode('TO'));$('mCL').addEventListener('click',()=>setMode('CL'));
-$('ovsOn').addEventListener('change',edited);
-const tog=(f)=>()=>{f();preset='custom';show();if(!running){draw();stats();}};
-$('x1').addEventListener('click',tog(()=>{c.pd=false;c.rule2=!c.rule2;}));$('x2').addEventListener('click',tog(()=>{c.pd=false;c.pred=c.pred>0?0:0.8;}));$('x3').addEventListener('click',tog(()=>{c.pd=!c.pd;if(c.pd){c.rule2=true;c.pred=0;}}));$('x4').addEventListener('click',tog(()=>{c.smooth=c.smooth>0?0:0.15;}));$('ramp').addEventListener('change',edited);
-function setModel(m){model=m;show();restart();draw();stats();validation();}
-$('pm1').addEventListener('click',()=>setModel('m1'));$('pm2').addEventListener('click',()=>setModel('m2'));$('pm3').addEventListener('click',()=>setModel('m3'));
-$('cond').innerHTML=COND.map((q,i)=>'<option value="'+i+'">'+q.n+'</option>').join('');
-$('cond').addEventListener('change',()=>{cond=+$('cond').value;setModel('m3');});
-$('pOld').addEventListener('click',()=>setPreset('old'));$('pCur').addEventListener('click',()=>setPreset('cur'));
-$('restart').addEventListener('click',()=>{restart();draw();stats();});$('resetAll').addEventListener('click',()=>setPreset(basis));
-$('bump').addEventListener('click',()=>{sim.N-=80;});
-$('pause').addEventListener('click',()=>{running=!running;$('pause').textContent=running?'Pause':'Run';});
-window.addEventListener('resize',()=>{if(!running)draw();});
-new MutationObserver(()=>draw()).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
-show();restart();draw();stats();validation();
+ RULES.forEach(r=>{const el=$('ru'+r[0]),n=r[0];const off=n===8?!c.trim:(n===7?!c.pd||c.trim:(n===1?!c.ovsOn:(c.trim||c.pd||(n===2&&(!c.rule2||!c.ovsOn)))));el.className=(off?'off ':'')+(!ev&&sim.rule===n?'on s'+(n>=7?sim.st:r[3]):'');});}
+function draw(){drawRpm();drawDrive();if(ev)auto('cMap',B.map,2);else drawSmall('cMap',B.map,42,51,[43,45,47,49,51]);auto('cPitch',B.th,8);drawBoost();live();}
+function loop(t){if(running&&!ev){acc+=Math.min(100,t-last);let k=0;while(acc>=20&&k<10){sim.step(c);if(ref)ref.step(refc);push();acc-=20;k++;}draw();if(++frame%15===0)stats();}last=t;requestAnimationFrame(loop);}
+function compare(){const i=scnIdx(),rows=[],list=mode==='wi'?[[SHORT[gov]+' as flown',GOV[gov].p(),false],['With your changes',{...c},true]]:Object.keys(GOV).map(g=>[SHORT[g],GOV[g].p(),g===gov&&!modified]);for(const [nm,cc,sel] of list){let r;
+  if(i==null){cc.tgt=sit==='cl'?5400:toRpm;const m=makeSim(3,plant(ENV0));m.reset(cc);const a=[],st=[];for(let k=0;k<3500;k++){m.step(cc);if(k>=500){a.push(m.N);st.push(m.st);}}const q=osc(a),ms=motorStats(st);r=[f0(q.swing),f0(q.max),pc(q.over),f0(ms.starts),pc(ms.run)];}
+  else{const e=runEvent(i,cc,3,false);r=[f0(e.end),f0(e.peak),e.over.toFixed(1)+' s',e.starts,pc(e.run)];}
+  rows.push('<tr'+(sel?' class="sel"':'')+'><td>'+nm+'</td>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>');}
+ $('cmpHead').innerHTML='<th>'+(i==null?'Steady, 60 s':'Whole event')+'</th><th>'+(i==null?'Swing, rpm':'Range, last 8 s')+'</th><th>Peak RPM</th><th>Above 5800</th><th>Pitch changes'+(i==null?' /min':'')+'</th><th>Motor running</th>';$('cmp').tBodies[0].innerHTML=rows.join('');$('cmpTitle').textContent=mode==='wi'?'Your changes against the firmware as flown':'All firmware versions in this situation';$('cmpHint').textContent=mode==='wi'?'One run each with the same noise. What-if settings are not in any Airmaster firmware.':'One run each, as flown.';}
+function validation(){const out={};for(const g of ['old','cur','trim']){const a={swing:0,period:0,mean:0,peak:0,over:0,starts:0,run:0};for(let s=1;s<=3;s++){const cc=GOV[g].p(),m=makeSim(s,plant(ENV0));m.reset(cc);const r=[],st=[];for(let k=0;k<3500;k++){m.step(cc);if(k>=500){r.push(m.N);st.push(m.st);}}const q=osc(r),ms=motorStats(st);a.swing+=q.swing/3;a.period+=q.period/3;a.mean+=q.mean/3;a.peak+=q.max/3;a.over+=q.over/3;a.starts+=ms.starts/3;a.run+=ms.run/3;}out[g]=a;}
+ const rows=[['Swing, rpm','swing',f0],['Cycle time, s','period',v=>v.toFixed(1)],['Average RPM','mean',f0],['Peak RPM','peak',f0],['Time above 5800','over',pc],['Pitch changes per minute','starts',f0],['Pitch motor running','run',pc]];
+ $('val').tBodies[0].innerHTML=rows.map(r=>'<tr><td>'+r[0]+'</td>'+['old','cur','trim'].map(g=>'<td>'+r[2](LOG[g][r[1]])+'</td><td>'+r[2](out[g][r[1]])+'</td>').join('')+'</tr>').join('');$('valModel').textContent=$('model').selectedOptions[0].textContent;}
+const IN={tgt:['oTgt',v=>v],ovs:['oOvs',v=>v],margin:['oMargin',v=>v],look:['oLook',v=>(+v).toFixed(2)],pign:['oPign',v=>v],pidg:['oPidg',v=>v],pred:['oPred',v=>+v>0?(+v).toFixed(2):'off'],Kp:['oKp',v=>(+v).toFixed(3)],Kd:['oKd',v=>(+v).toFixed(3)],smooth:['oSmooth',v=>+v>0?(+v).toFixed(2)+' s':'off']};
+function show(){$('gov').value=gov;$('mFw').setAttribute('aria-pressed',mode==='fw');$('mWi').setAttribute('aria-pressed',mode==='wi');$('wi').style.display=mode==='wi'?'':'none';$('tune').style.display=c.trim?'':'none';$('props').style.display=c.trim?'none':'';$('govLab').textContent=mode==='wi'?'Start from':'Firmware';$('refName').textContent=mode==='wi'?'Firmware '+SHORT[gov]+' as flown':'Firmware 10.170 as flown';$('sit').value=sit;$('model').value=model;$('custom').style.display=modified?'':'none';$('rampCap').textContent=PLANTS[model].r0+' to '+PLANTS[model].r1;
+ $('tgt').value=toRpm;$('db').value=dbPar;$('oDb').textContent=c.trim?'not used':dbPar+' ⇒ ±'+c.dnOn+' rpm';$('ovs').value=c.ovs;$('margin').value=c.margin;$('look').value=c.look;$('pign').value=c.pign||30;$('pidg').value=c.pidg||150;$('pred').value=c.pred;$('Kp').value=c.Kp;$('Kd').value=c.Kd;$('smooth').value=c.smooth;$('ovsOn').checked=c.ovsOn;$('ramp').checked=c.ramp;
+ for(const k in IN)$(IN[k][0]).textContent=IN[k][1]($(k).value);const t=!!c.trim;$('pign').disabled=$('pidg').disabled=!t;$('db').disabled=t||c.pd;$('margin').disabled=t||!c.ovsOn||!c.rule2;$('ovs').disabled=$('look').disabled=!c.ovsOn;
+ $('x1').setAttribute('aria-pressed',!t&&!c.rule2);$('x2').setAttribute('aria-pressed',c.pred>0);$('x3').setAttribute('aria-pressed',!!c.pd);$('x4').setAttribute('aria-pressed',c.smooth>0);$('pred').disabled=t||c.pd;$('Kp').disabled=$('Kd').disabled=!c.pd;$('smooth').disabled=t;
+ $('refKey').style.display=needRef()?'':'none';$('runAgain').textContent=ev?'Run again, new noise':'Restart run';$('pause').style.display=ev?'none':'';$('bump').style.display=ev?'none':'';
+ $('ru3').children[1].textContent=(c.pred>0?'Predicted RPM':'RPM')+' below target minus deadband';$('ru4').children[1].textContent=(c.pred>0?'Predicted RPM':'RPM')+' above target plus deadband';
+ $('modelNote').textContent=scnIdx()!=null&&!hasProp()?'Events need the measured propeller load, so this event runs on engine model 4.':'';}
+function refresh(full){restart();show();draw();stats();if(full)setTimeout(compare,0);}
+function edited(){modified=true;toRpm=+$('tgt').value;c.ovs=+$('ovs').value;c.margin=+$('margin').value;c.look=+$('look').value;c.pign=+$('pign').value;c.pidg=+$('pidg').value;c.pred=+$('pred').value;c.Kp=+$('Kp').value;c.Kd=+$('Kd').value;c.smooth=+$('smooth').value;c.ovsOn=$('ovsOn').checked;c.ramp=$('ramp').checked;
+ c.tgt=sit==='cl'?5400:toRpm;show();clearTimeout(cmpT);cmpT=setTimeout(()=>{refresh(false);if(mode==='wi')compare();},350);}
+function setGov(g){gov=g;c=GOV[g].p();modified=false;dbPar=60;refresh(false);compare();}
+function setDb(){dbPar=+$('db').value;const m=META[gov==='old'?'old':'cur'],on=Math.max(4,Math.round(dbPar*m.scale));c.upOn=on;c.dnOn=on;c.upOff=Math.max(2,on-m.hUp);c.dnOff=Math.max(2,on-m.hDn);edited();}
+$('rules').innerHTML=RULES.map(r=>'<li id="ru'+r[0]+'"><span class="n">'+(r[0]===7?'P':(r[0]===8?'T':r[0]))+'</span><span>'+r[1]+'</span><span class="a">'+r[2]+'</span></li>').join('');
+function govList(){$('gov').innerHTML=Object.keys(GOV).filter(g=>mode==='fw'||g!=='old').map(g=>'<option value="'+g+'">'+(mode==='wi'?'Firmware '+SHORT[g]:GOV[g].n)+'</option>').join('');}
+function setMode(m){mode=m;if(m==='wi'&&gov==='old')gov='trim';govList();toRpm=5700;setGov(gov);}
+govList();$('mFw').addEventListener('click',()=>setMode('fw'));$('mWi').addEventListener('click',()=>setMode('wi'));$('sit').innerHTML=SIT.map(s=>'<option value="'+s[0]+'">'+s[1]+'</option>').join('');
+$('gov').addEventListener('change',()=>setGov($('gov').value));$('sit').addEventListener('change',()=>{sit=$('sit').value;refresh(true);});
+$('model').addEventListener('change',()=>{model=$('model').value;refresh(true);validation();});
+for(const k in IN)$(k).addEventListener('input',edited);$('tgt').addEventListener('change',()=>setTimeout(compare,0));$('db').addEventListener('input',setDb);$('ovsOn').addEventListener('change',edited);$('ramp').addEventListener('change',edited);
+const tog=f=>()=>{f();edited();show();};
+$('x1').addEventListener('click',tog(()=>{c.pd=false;c.rule2=!c.rule2;$('pred').value=c.pred;}));$('x2').addEventListener('click',tog(()=>{c.pd=false;$('pred').value=c.pred>0?0:0.8;}));$('x3').addEventListener('click',tog(()=>{c.pd=!c.pd;if(c.pd){c.rule2=true;$('pred').value=0;}}));$('x4').addEventListener('click',tog(()=>{$('smooth').value=c.smooth>0?0:0.15;}));
+$('runAgain').addEventListener('click',()=>{if(ev)seed++;refresh(false);});$('reset').addEventListener('click',()=>{toRpm=5700;setGov(gov);});
+$('bump').addEventListener('click',()=>{sim.N-=80;});$('pause').addEventListener('click',()=>{running=!running;$('pause').textContent=running?'Pause':'Run';});
+window.addEventListener('resize',()=>draw());new MutationObserver(()=>draw()).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+refresh(true);validation();
 if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){running=false;$('pause').textContent='Run';}
+window.__sim={get c(){return c;},get ev(){return ev;},GOV,runEvent,osc};
 requestAnimationFrame(t=>{last=t;loop(t);});
 })();
+
 </script>
 </body>
 </html>
